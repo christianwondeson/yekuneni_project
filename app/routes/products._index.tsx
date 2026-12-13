@@ -82,10 +82,12 @@ export default function Products() {
             </div>
           )}
         </div>
-        <div className="reveal mt-24 grid items-center gap-6 border-t border-line pt-14 md:grid-cols-12">
-          <h2 className="font-display text-4xl md:col-span-6">{t("catalog.need")}</h2>
+        <div className="reveal mt-24 grid items-center gap-8 border-t border-line pt-14 md:grid-cols-12">
+          <h2 className="font-display text-4xl md:col-span-5">{t("catalog.need")}</h2>
           <p className="text-ivory/75 md:col-span-4">{t("catalog.needSub")}</p>
-          <Link to="/contact" className="inline-flex min-h-12 items-center justify-center rounded-md bg-copper px-6 font-bold text-obsidian hover:bg-ivory md:col-span-2">{t("cta.requestInfo")}</Link>
+          <div className="md:col-span-3 md:flex md:justify-end">
+            <Link to="/contact" className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md bg-copper px-6 py-3.5 text-center font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
+          </div>
         </div>
       </Section>
       <CtaBand title={t("catalog.final")} cta={t("catalog.finalCta")} seed={4} />
