@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="border-t border-line bg-forest">
       <div className="wrap grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Wordmark />
+          <Wordmark size="footer" />
           <p className="font-display mt-6 max-w-sm text-3xl leading-tight">{t("footer.statement")}</p>
           <p className="mt-4 max-w-sm text-sm text-sage">Editable company statement — replace with the confirmed company description.</p>
         </div>

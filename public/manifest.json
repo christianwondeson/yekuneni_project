@@ -3,8 +3,8 @@
   "short_name": "Yekuneni",
   "description": "Yekuneni Import and Export PLC — Ethiopian spices, green coffee, and oil seeds.",
   "start_url": "./",
-  "background_color": "#111111",
-  "theme_color": "#18181B",
+  "background_color": "#0C1310",
+  "theme_color": "#0C1310",
   "icons": [
     {
       "src": "icon-192.svg",

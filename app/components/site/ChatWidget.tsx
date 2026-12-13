@@ -81,8 +81,8 @@ export function ChatWidget() {
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="group relative ml-auto flex h-14 items-center gap-3 overflow-hidden rounded-xl bg-surface pl-3 pr-5 shadow-2xl">
         <span className="absolute -inset-[60%] animate-[sweep_6s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_70%,hsl(var(--copper))_100%)]" aria-hidden />
         <span className="absolute inset-px rounded-[11px] bg-surface" aria-hidden />
-        <span className="relative grid size-9 place-items-center rounded-md bg-obsidian text-copper">
-          <svg width="16" height="20" viewBox="0 0 20 26" aria-hidden><path d="M7 2H2v22h5M13 2h5v22h-5" fill="none" stroke="currentColor" strokeWidth="2.4" /><rect x="8.2" y="11.5" width="3.6" height="3" fill="currentColor" className="origin-center animate-pulse" /></svg>
+        <span className="relative grid size-9 place-items-center overflow-hidden rounded-md bg-[#f4efe4] ring-1 ring-copper/40 [.site-light_&]:bg-white [.site-light_&]:ring-copper/55">
+          <img src="/images/yekuneni-logo.jpg" alt="" className="h-full w-full scale-[1.28] object-contain mix-blend-multiply" />
         </span>
         <span className="relative text-sm font-bold">{t("chat.open")}</span>
       </button>
