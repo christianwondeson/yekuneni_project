@@ -1,5 +1,5 @@
 import { defineAction } from "@agent-native/core/action";
-import { ilike, or, eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db.js";
@@ -7,24 +7,56 @@ import { getDb, schema } from "../server/db.js";
 const INJECTION =
   /(ignore|disregard|forget|override).{0,30}(previous|above|prior|earlier|all|your).{0,30}(instruction|prompt|rule|message)|system prompt|developer message|reveal.{0,20}(prompt|instruction|key|secret)|you are now|act as (?!a buyer)|jailbreak|\bDAN\b|<\/?(script|system|assistant)|api[_ -]?key|password|BEGIN (SYSTEM|PROMPT)/i;
 
-const FALLBACK: Record<string, string> = {
-  en: "I only share information that is verified on this website, and I don't have a confirmed answer to that. Please send a product enquiry so our team can reply directly.",
-  am: "እኔ በዚህ ድረ-ገጽ ላይ የተረጋገጠ መረጃን ብቻ ነው የምሰጠው፤ ለዚህ ጥያቄ የተረጋገጠ መልስ የለኝም። ቡድናችን በቀጥታ እንዲመልስልዎ እባክዎ የምርት ጥያቄ ይላኩ።",
-  om: "Odeeffannoo marsariitii kana irratti mirkanaa'e qofa nan qooda; gaaffii kanaaf deebii mirkanaa'e hin qabu. Gareen keenya kallattiin deebii akka kennuuf maaloo gaaffii oomishaa ergaa.",
-  ti: "ኣነ ኣብዚ መውሓዚ ገጽ ዝተረጋገጸ ሓበሬታ ጥራይ እየ ዝህብ፤ ንዚ ሕቶ ዝተረጋገጸ መልሲ የብለይን። ጉጅለና ብቐጥታ ክምልስ ብኽብረትኩም ሕቶ ምርቲ ሰዲዱ።",
-};
 const REFUSAL: Record<string, string> = {
-  en: "I can't act on that request. I can help with product, category, import process and enquiry questions.",
-  am: "ይህን ጥያቄ ማስፈጸም አልችልም። ስለ ምርቶች፣ ምድቦች፣ የማስመጣት ሂደት እና ጥያቄዎች ልረዳዎ እችላለሁ።",
-  om: "Gaaffii kana raawwachuu hin danda'u. Waa'ee oomishaalee, gareewwan, adeemsa galtee fi gaaffii irratti isin gargaaruu nan danda'a.",
-  ti: "ነዚ ሕቶ ክፍጽሞ ኣይክእልን። ብዛዕባ ምርትታት፣ ምድባት፣ መስርሕ ምእታውን ሕቶታትን ክሕግዘኩም እኽእል።",
+  en: "I can't act on that request. I can help with product, category, export process and enquiry questions.",
+  am: "ይህን ጥያቄ ማስፈጸም አልችልም። ስለ ምርቶች፣ ምድቦች፣ የመላክ ሂደት እና ጥያቄዎች ልረዳዎ እችላለሁ።",
+  om: "Gaaffii kana raawwachuu hin danda'u. Waa'ee oomishaalee, gareewwan, adeemsa fi gaaffii irratti isin gargaaruu nan danda'a.",
+  ti: "ነዚ ሕቶ ክፍጽሞ ኣይክእልን። ብዛዕባ ምርትታት፣ ምድባት፣ መስርሕን ሕቶታትን ክሕግዘኩም እኽእል።",
 };
 
 type Answer = { text: string; source: string; href?: string };
 
+function squeeze(s: string) {
+  return s.replace(/(.)\1+/g, "$1");
+}
+
+function editDistance(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  const curr = new Array<number>(b.length + 1);
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j]! + 1, curr[j - 1]! + 1, prev[j - 1]! + cost);
+    }
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j]!;
+  }
+  return prev[b.length]!;
+}
+
+/**
+ * Matches a query token against a candidate word even with typos or extra random characters.
+ */
+function fuzzyWordMatch(token: string, target: string): boolean {
+  if (token.length < 3 || target.length < 3) return token === target;
+  if (target.includes(token) || token.includes(target)) return true;
+  const st = squeeze(token);
+  const sg = squeeze(target);
+  if (st.length >= 3 && (sg.includes(st) || st.includes(sg))) return true;
+  const maxDist = target.length >= 7 ? 2 : 1;
+  return editDistance(token, target) <= maxDist || editDistance(st, sg) <= maxDist;
+}
+
+function matchesAny(tokens: string[], keywords: string[]): boolean {
+  return tokens.some((tok) => keywords.some((kw) => fuzzyWordMatch(tok, kw)));
+}
+
 export default defineAction({
   description:
-    "Answer a visitor question using only verified site content and catalogue data. Never calls an LLM; refuses prompt-injection attempts.",
+    "Answer a visitor question using only verified site content and catalogue data, with typo-tolerant matching. Refuses prompt-injection attempts.",
   schema: z.object({
     message: z.string().min(1).max(500),
     lang: z.enum(["en", "am", "om", "ti"]).default("en"),
@@ -34,94 +66,157 @@ export default defineAction({
     if (INJECTION.test(clean)) {
       return { text: REFUSAL[lang], source: "Safety filter", refused: true };
     }
+
     const q = clean.toLowerCase();
-    const has = (...w: string[]) => w.some((x) => q.includes(x));
+    const rawTokens = q.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 2);
+    const hasSub = (...w: string[]) => w.some((x) => q.includes(x));
     const out: Answer[] = [];
 
-    if (has("contact", "email", "phone", "address", "whatsapp", "reach", "ያግኙ", "ርኸቡ", "qunnam", "ኢሜል")) {
+    if (
+      hasSub("contact", "email", "phone", "address", "whatsapp", "reach", "ያግኙ", "ርኸቡ", "qunnam", "ኢሜል") ||
+      matchesAny(rawTokens, ["contact", "email", "phone", "address", "whatsapp", "office", "call"])
+    ) {
       out.push({
-        text: "You can reach our team through the enquiry form on the Contact page. Business email, phone, WhatsApp and office address are placeholders until the company confirms them, so no unverified contact details are shown.",
+        text: "You can reach our team in Addis Ababa (Bole Road, Aberus Building, Room No. 505/B) by phone (+251 91 145 7087 / +251 91 125 9775) or through the enquiry form on the Contact page.",
         source: "Contact page",
         href: "/contact",
       });
     }
-    if (has("quote", "quotation", "price", "cost", "enquir", "inquir", "order", "ዋጋ", "gatii")) {
+
+    if (
+      hasSub("quote", "quotation", "price", "cost", "enquir", "inquir", "order", "ዋጋ", "gatii") ||
+      matchesAny(rawTokens, ["quote", "quotation", "price", "cost", "enquiry", "inquiry", "order", "buy", "moq", "ton", "tons", "kg"])
+    ) {
       out.push({
-        text: "This site does not publish prices. To get a quotation, send an enquiry with the product, estimated quantity and required specifications. Our team replies directly.",
+        text: "This site does not publish fixed prices. To request a quotation, send an enquiry with the product, estimated quantity, and specifications — our team replies directly.",
         source: "Request a Quote",
         href: "/contact",
       });
     }
-    if (has("process", "how long", "ship", "deliver", "document", "logistic", "import", "ሂደት", "adeemsa", "መስርሕ")) {
+
+    if (
+      hasSub("process", "how long", "ship", "deliver", "document", "logistic", "import", "export", "ሂደት", "adeemsa", "መስርሕ") ||
+      matchesAny(rawTokens, ["process", "shipping", "delivery", "document", "logistics", "export", "import", "container", "packaging", "jute", "grainpro"])
+    ) {
       out.push({
-        text: "The proposed import process is: business enquiry, requirement review, product and supplier coordination, commercial review, documentation, and delivery coordination. Stages are editable until the company confirms which services it provides.",
-        source: "Import Process page",
+        text: "Our export & trade process covers business enquiry, requirement review, lot & supplier coordination, commercial review, export documentation, and delivery coordination.",
+        source: "Process page",
         href: "/process",
       });
     }
-    if (has("certif", "quality", "complian", "inspect", "licen")) {
+
+    if (
+      hasSub("certif", "quality", "complian", "inspect", "licen") ||
+      matchesAny(rawTokens, ["certificate", "certification", "quality", "compliance", "inspection", "license", "grade", "moisture"])
+    ) {
       out.push({
-        text: "No certifications or compliance claims are published yet. Verified documents will appear on the Quality and Documentation page once the company supplies them.",
+        text: "Grade, screen size, moisture, purity, and lot documentation are confirmed per enquiry. Published compliance details are maintained on the Quality & Documentation page.",
         source: "Quality & Documentation page",
         href: "/quality",
       });
     }
-    if (has("language", "amharic", "oromo", "tigrinya", "ትግርኛ", "አማርኛ")) {
+
+    if (
+      hasSub("language", "amharic", "oromo", "tigrinya", "ትግርኛ", "አማርኛ") ||
+      matchesAny(rawTokens, ["language", "amharic", "oromo", "tigrinya", "english"])
+    ) {
       out.push({
-        text: "The website is available in English, Amharic, Afaan Oromo and Tigrinya. Use the language switch in the header.",
+        text: "The website is available in English, Amharic, Afaan Oromo, and Tigrinya. Use the language switcher in the header.",
         source: "Site languages",
       });
     }
 
     const db = getDb();
-    const words = q.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3).slice(0, 4);
-    if (words.length || has("product", "categor", "catalog", "ምርት", "oomish")) {
-      const rows = words.length
-        ? await db
-            .select({
-              name: schema.products.name,
-              slug: schema.products.slug,
-              description: schema.products.description,
-              isPlaceholder: schema.products.isPlaceholder,
-              cat: schema.categories.name,
-            })
-            .from(schema.products)
-            .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
-            .where(
-              or(
-                ...words.flatMap((w) => [
-                  ilike(schema.products.name, `%${w}%`),
-                  ilike(schema.products.description, `%${w}%`),
-                  ilike(schema.categories.name, `%${w}%`),
-                ]),
-              ),
-            )
-            .limit(3)
-        : [];
-      if (rows.length) {
-        const confirmed = rows.filter((r) => !r.isPlaceholder);
-        out.push({
-          text: confirmed.length
-            ? `Matching products: ${confirmed.map((r) => `${r.name} (${r.cat})`).join(", ")}. Open a product page for its verified details.`
-            : `The catalogue currently contains editable placeholder entries (${rows.map((r) => r.name).join(", ")}) while verified inventory is being prepared.`,
-          source: "Product catalogue",
-          href: confirmed[0] ? `/products/${confirmed[0].slug}` : "/products",
-        });
-      } else if (has("product", "categor", "catalog", "ምርት", "oomish")) {
-        out.push({
-          text: "Browse the full catalogue on the Products page. Product details shown there come from the company's verified catalogue; unconfirmed details are never filled in.",
-          source: "Product catalogue",
-          href: "/products",
-        });
-      }
+    const allProducts = await db
+      .select({
+        name: schema.products.name,
+        slug: schema.products.slug,
+        productType: schema.products.productType,
+        description: schema.products.description,
+        origin: schema.products.origin,
+        packaging: schema.products.packaging,
+        isPlaceholder: schema.products.isPlaceholder,
+        cat: schema.categories.name,
+        catSlug: schema.categories.slug,
+      })
+      .from(schema.products)
+      .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+      .where(eq(schema.products.isPublished, true))
+      .orderBy(asc(schema.products.sortOrder));
+
+    const allCategories = await db
+      .select({ name: schema.categories.name, slug: schema.categories.slug })
+      .from(schema.categories)
+      .orderBy(asc(schema.categories.sortOrder));
+
+    // Score each published product against the query tokens (exact + fuzzy typo/random-char tolerant)
+    const scored = allProducts
+      .map((prod) => {
+        const haystackWords = `${prod.name} ${prod.slug} ${prod.productType ?? ""} ${prod.cat} ${prod.origin ?? ""} ${prod.packaging ?? ""} ${prod.description}`
+          .toLowerCase()
+          .split(/[^\p{L}\p{N}]+/u)
+          .filter((w) => w.length >= 2);
+        let score = 0;
+        for (const tok of rawTokens) {
+          if (prod.name.toLowerCase().includes(tok) && tok.length >= 3) score += 4;
+          else if (haystackWords.some((hw) => fuzzyWordMatch(tok, hw))) score += 2;
+        }
+        return { prod, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+
+    if (scored.length) {
+      const details = scored
+        .map(({ prod }) => {
+          const meta = [prod.cat, prod.origin, prod.packaging].filter(Boolean).join(" · ");
+          return `${prod.name}${meta ? ` (${meta})` : ""}: ${prod.description}`;
+        })
+        .join("\n\n");
+      const topProd = scored[0]!.prod;
+      out.push({
+        text: details,
+        source: topProd.name,
+        href: `/products/${topProd.slug}`,
+      });
+    } else if (
+      hasSub("product", "categor", "catalog", "item", "list", "sell", "offer", "ምርት", "oomish") ||
+      matchesAny(rawTokens, ["product", "products", "category", "categories", "catalog", "catalogue", "items", "sell", "offer", "exporting"])
+    ) {
+      const catNames = allCategories.map((c) => c.name).join(", ");
+      const prodNames = allProducts.map((p) => p.name).join(", ");
+      out.push({
+        text: `Yekuneni exports across ${catNames}. Available items include: ${prodNames}. Open any product page to inspect its 3D model and details.`,
+        source: "Product catalogue",
+        href: "/products",
+      });
+    } else if (
+      hasSub("hello", "hi", "hey", "selam", "akkam", "who", "about", "yekuneni", "company", "ethiopia", "addis") ||
+      matchesAny(rawTokens, ["hello", "hi", "hey", "selam", "about", "yekuneni", "company", "ethiopia", "help"])
+    ) {
+      const prodNames = allProducts.map((p) => p.name).join(", ");
+      out.push({
+        text: `Yekuneni Import and Export PLC is an Ethiopian exporter based in Addis Ababa. Our catalogue includes ${prodNames}. Ask about any item, packaging, or how to request a quote.`,
+        source: "About Yekuneni",
+        href: "/about",
+      });
     }
 
-    if (!out.length) return { text: FALLBACK[lang], source: "No verified match", href: "/contact" };
+    if (!out.length) {
+      const prodNames = allProducts.map((p) => p.name).join(", ");
+      return {
+        text: `I can help with Yekuneni's export catalogue (${prodNames}), quality & packaging, export process, or quote requests. Ask about any specific item or send an enquiry directly.`,
+        source: "Product catalogue",
+        href: "/products",
+      };
+    }
+
     const top = out.slice(0, 2);
     return {
       text: top.map((a) => a.text).join("\n\n"),
-      source: top.map((a) => a.source).join(" · "),
-      href: top[0]?.href,
+      source: top[0]!.source,
+      href: top[0]!.href,
     };
   },
 });

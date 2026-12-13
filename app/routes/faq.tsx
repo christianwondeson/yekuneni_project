@@ -14,7 +14,7 @@ const GROUPS: [string, string[]][] = [
 export default function FaqPage() {
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Questions About Our Import Services?" sub="Find useful information about products, requirements and business enquiries." seed={2} image="/images/stock/machining-zhejiang.jpg" crumbs={[{ label: "Home", to: "/" }, { label: "FAQ" }]} />
+      <PageHero eyebrow="FAQ" title="Questions About Our Import Services?" sub="Find useful information about products, requirements and business enquiries." seed={2} image="/images/categories/spices.jpg" crumbs={[{ label: "Home", to: "/" }, { label: "FAQ" }]} />
       <Section>
         <div className="space-y-16">
           {GROUPS.map(([g, qs]) => (

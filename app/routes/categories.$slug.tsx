@@ -14,7 +14,6 @@ const GALLERY: Record<string, (string | undefined)[]> = {
   "green-coffee": ["/images/categories/ethiopian-coffee.jpg", "/images/products/washed-green-coffee.jpg", "/images/products/unwashed-green-coffee.jpg"],
   spices: ["/images/categories/spices.jpg", "/images/products/black-cumin-seed.jpg", "/images/products/spice-blend.jpg"],
   "oil-seeds": ["/images/categories/oil-seeds.jpg", "/images/products/sesame-seed.jpg", "/images/products/niger-seed.jpg"],
-  "pulses-and-cereals": ["/images/categories/pulses-and-cereals.jpg", "/images/products/red-lentils.jpg", "/images/products/chickpeas.jpg"],
 };
 
 const INFO = [

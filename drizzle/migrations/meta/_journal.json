@@ -71,6 +71,20 @@
       "when": 1797600000000,
       "tag": "0009_green_coffee_and_finalized_images",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797700000000,
+      "tag": "0010_remove_red_lentils_and_chickpeas",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797800000000,
+      "tag": "0011_remove_pulses_and_cereals",
+      "breakpoints": true
     }
   ]
 }

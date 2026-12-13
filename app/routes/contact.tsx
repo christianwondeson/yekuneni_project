@@ -10,6 +10,70 @@ export function meta() {
   return [{ title: "Contact & Request a Quote — Yekuneni" }];
 }
 
+const COUNTRY_CODES = [
+  { code: "+251", iso: "ET", name: "Ethiopia", min: 9, max: 9, example: "91 123 4567" },
+  { code: "+254", iso: "KE", name: "Kenya", min: 9, max: 9, example: "712 345 678" },
+  { code: "+253", iso: "DJ", name: "Djibouti", min: 8, max: 8, example: "77 12 34 56" },
+  { code: "+249", iso: "SD", name: "Sudan", min: 9, max: 9, example: "91 123 4567" },
+  { code: "+252", iso: "SO", name: "Somalia", min: 8, max: 9, example: "61 512 3456" },
+  { code: "+20", iso: "EG", name: "Egypt", min: 10, max: 10, example: "100 123 4567" },
+  { code: "+27", iso: "ZA", name: "South Africa", min: 9, max: 9, example: "82 123 4567" },
+  { code: "+234", iso: "NG", name: "Nigeria", min: 10, max: 10, example: "803 123 4567" },
+  { code: "+971", iso: "AE", name: "UAE", min: 9, max: 9, example: "50 123 4567" },
+  { code: "+966", iso: "SA", name: "Saudi Arabia", min: 9, max: 9, example: "50 123 4567" },
+  { code: "+90", iso: "TR", name: "Turkey", min: 10, max: 10, example: "532 123 4567" },
+  { code: "+44", iso: "GB", name: "United Kingdom", min: 10, max: 10, example: "7700 900123" },
+  { code: "+1", iso: "US", name: "USA / Canada", min: 10, max: 10, example: "202 555 0143" },
+  { code: "+49", iso: "DE", name: "Germany", min: 10, max: 11, example: "151 23456789" },
+  { code: "+33", iso: "FR", name: "France", min: 9, max: 9, example: "6 12 34 56 78" },
+  { code: "+39", iso: "IT", name: "Italy", min: 9, max: 10, example: "312 345 6789" },
+  { code: "+31", iso: "NL", name: "Netherlands", min: 9, max: 9, example: "6 12345678" },
+  { code: "+32", iso: "BE", name: "Belgium", min: 9, max: 9, example: "470 12 34 56" },
+  { code: "+41", iso: "CH", name: "Switzerland", min: 9, max: 9, example: "78 123 45 67" },
+  { code: "+86", iso: "CN", name: "China", min: 11, max: 11, example: "138 0013 8000" },
+  { code: "+91", iso: "IN", name: "India", min: 10, max: 10, example: "98765 43210" },
+  { code: "+81", iso: "JP", name: "Japan", min: 10, max: 10, example: "90 1234 5678" },
+  { code: "+82", iso: "KR", name: "South Korea", min: 9, max: 10, example: "10 1234 5678" },
+  { code: "+65", iso: "SG", name: "Singapore", min: 8, max: 8, example: "8123 4567" },
+  { code: "+60", iso: "MY", name: "Malaysia", min: 9, max: 10, example: "12 345 6789" },
+  { code: "+61", iso: "AU", name: "Australia", min: 9, max: 9, example: "412 345 678" },
+  { code: "+55", iso: "BR", name: "Brazil", min: 10, max: 11, example: "11 91234 5678" },
+  { code: "other", iso: "INTL", name: "Other (+code)", min: 7, max: 15, example: "+46 70 123 4567" },
+] as const;
+
+function validateCellPhone(raw: string, dialCode: string): { formatted?: string; error?: string } {
+  const trimmed = raw.trim();
+  if (!trimmed) return {};
+
+  if (dialCode === "other") {
+    if (!/^\+[\d\s\-().]+$/.test(trimmed)) {
+      return { error: "Include a valid country code starting with + (e.g. +46 70 123 4567)." };
+    }
+    const compact = "+" + trimmed.slice(1).replace(/\D/g, "");
+    if (!/^\+[1-9]\d{6,14}$/.test(compact)) {
+      return { error: "Enter a valid international cell number (7 to 15 digits after +)." };
+    }
+    return { formatted: compact };
+  }
+
+  if (!/^[\d\s\-().]+$/.test(trimmed)) {
+    return { error: "Phone number may only contain digits, spaces, hyphens, or parentheses." };
+  }
+
+  const rule = COUNTRY_CODES.find((c) => c.code === dialCode) ?? COUNTRY_CODES[0];
+  let digits = trimmed.replace(/\D/g, "");
+  // Strip single leading trunk 0 (e.g. 0911234567 -> 911234567) when country code is selected
+  if (digits.startsWith("0") && digits.length > rule.min) {
+    digits = digits.slice(1);
+  }
+  if (digits.length < rule.min || digits.length > rule.max) {
+    const lenLabel = rule.min === rule.max ? `${rule.min}-digit` : `${rule.min}–${rule.max} digit`;
+    return { error: `Enter a valid ${lenLabel} cell number for ${rule.name} (${rule.code}), e.g. ${rule.example}.` };
+  }
+
+  return { formatted: `${rule.code} ${digits}` };
+}
+
 export default function Contact() {
   const { t } = useT();
   const [sp] = useSearchParams();
@@ -17,9 +81,13 @@ export default function Contact() {
   const create = useActionMutation("create-inquiry");
   const hasProduct = !!sp.get("product");
   const [type, setType] = useState<"general" | "product">(hasProduct || sp.get("category") ? "product" : "product");
+  const [dialCode, setDialCode] = useState<string>("+251");
+  const [phoneInput, setPhoneInput] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
+
+  const selectedCountry = COUNTRY_CODES.find((c) => c.code === dialCode) ?? COUNTRY_CODES[0];
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,11 +96,13 @@ export default function Contact() {
     const err: Record<string, string> = {};
     for (const k of ["fullName", "company", "email", "country"]) if (!v(k)) err[k] = t("form.required");
     if (v("email") && !/^\S+@\S+\.\S+$/.test(v("email"))) err.email = t("form.badEmail");
+    const phoneCheck = validateCellPhone(phoneInput, dialCode);
+    if (phoneCheck.error) err.phone = phoneCheck.error;
     setErrors(err);
     if (Object.keys(err).length) return;
     create.mutate(
       {
-        fullName: v("fullName"), company: v("company"), email: v("email"), phone: v("phone") || undefined, country: v("country"),
+        fullName: v("fullName"), company: v("company"), email: v("email"), phone: phoneCheck.formatted || undefined, country: v("country"),
         enquiryType: type, category: v("category") || undefined, productName: v("productName") || undefined,
         quantity: v("quantity") || undefined, specifications: v("specifications") || undefined, message: v("message") || undefined,
         attachmentName: fileName || undefined, website: v("website") || undefined,
@@ -57,7 +127,7 @@ export default function Contact() {
   const pending = t("contact.pending");
   return (
     <>
-      <PageHero eyebrow={t("contact.eyebrow")} title={t("contact.title")} sub={t("contact.sub")} seed={2} image="/images/stock/isuzu-nqr.jpg" crumbs={[{ label: "Home", to: "/" }, { label: t("nav.contact") }]} />
+      <PageHero eyebrow={t("contact.eyebrow")} title={t("contact.title")} sub={t("contact.sub")} seed={2} image="/images/categories/ethiopian-coffee.jpg" crumbs={[{ label: "Home", to: "/" }, { label: t("nav.contact") }]} />
       <section className="bg-obsidian py-16 md:py-24">
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <aside className="lg:col-span-4">
@@ -82,7 +152,44 @@ export default function Contact() {
                 {field("fullName", t("form.name"), { required: true })}
                 {field("company", t("form.company"), { required: true })}
                 {field("email", t("form.email"), { required: true, type: "email" })}
-                {field("phone", t("form.phone"), { type: "tel" })}
+                <div>
+                  <label htmlFor="phone" className="text-sm font-semibold">{t("form.phone")}</label>
+                  <div className="mt-2 flex gap-2">
+                    <label htmlFor="phoneCode" className="sr-only">Country calling code</label>
+                    <select
+                      id="phoneCode"
+                      value={dialCode}
+                      onChange={(e) => {
+                        setDialCode(e.target.value);
+                        if (errors.phone) setErrors((prev) => ({ ...prev, phone: "" }));
+                      }}
+                      className="min-h-12 w-36 shrink-0 rounded-md border border-line bg-surface px-3 text-sm outline-none transition-all duration-200 focus:border-copper focus:ring-2 focus:ring-copper/30"
+                    >
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.iso} {c.code === "other" ? "Other (+)" : c.code}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      value={phoneInput}
+                      onChange={(e) => {
+                        setPhoneInput(e.target.value);
+                        if (errors.phone) setErrors((prev) => ({ ...prev, phone: "" }));
+                      }}
+                      placeholder={selectedCountry.example}
+                      aria-invalid={!!errors.phone}
+                      aria-describedby={errors.phone ? "phone-err" : undefined}
+                      className={`min-h-12 w-full rounded-md border bg-surface px-4 text-base outline-none transition-all duration-200 focus:border-copper focus:ring-2 focus:ring-copper/30 ${errors.phone ? "border-destructive" : "border-line"}`}
+                    />
+                  </div>
+                  {errors.phone ? <p id="phone-err" role="alert" className="pop-in mt-1.5 text-sm text-destructive">{errors.phone}</p> : null}
+                </div>
                 {field("country", t("form.country"), { required: true })}
                 <fieldset className="md:col-span-1">
                   <legend className="text-sm font-semibold">{t("form.type")}</legend>

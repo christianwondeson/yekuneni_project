@@ -6,12 +6,12 @@ import { CtaBand, Faq, PageHero, Section } from "@/components/site/ui";
 export function meta() { return [{ title: "Import Process — Yekuneni" }]; }
 
 const STAGE_IMAGES = [
-  "/images/stock/workshop-arusha.jpg",
-  "/images/stock/machining-zhejiang.jpg",
+  "/images/categories/spices.jpg",
+  "/images/categories/ethiopian-coffee.jpg",
+  "/images/categories/oil-seeds.jpg",
+  "/images/stock/uscg-container-inspection.jpg",
   "/images/stock/container-yard.jpg",
   "/images/stock/cargo-containers.jpg",
-  "/images/stock/uscg-container-inspection.jpg",
-  "/images/stock/isuzu-nqr.jpg",
 ];
 
 const STAGES = [

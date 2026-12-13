@@ -52,7 +52,7 @@ export default function About() {
         <div className="grid gap-6 md:grid-cols-4">
           {TEAM.map((m, i) => (
             <article key={m.name} className="reveal overflow-hidden rounded-lg border border-line bg-surface/60">
-              <Photo seed={i} className="aspect-[4/5]" label="Photo pending" />
+              <Photo seed={i} src={["/images/categories/spices.jpg", "/images/categories/ethiopian-coffee.jpg", "/images/categories/oil-seeds.jpg", "/images/stock/container-yard.jpg"][i % 4]} alt={m.name} className="aspect-[4/5]" />
               <div className="space-y-3 p-5">
                 <div>
                   <p className="font-semibold">{m.name}</p>

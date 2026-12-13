@@ -40,10 +40,10 @@ export function PageHero({ eyebrow, title, sub, crumbs, seed = 0, image }: { eye
   );
 }
 
-export function CtaBand({ title, sub, cta, to = "/contact", seed = 2 }: { title: string; sub?: string; cta: string; to?: string; seed?: number }) {
+export function CtaBand({ title, sub, cta, to = "/contact", seed = 2, image = "/images/categories/ethiopian-coffee.jpg" }: { title: string; sub?: string; cta: string; to?: string; seed?: number; image?: string | null }) {
   return (
     <section className="relative isolate overflow-hidden border-y border-line bg-forest py-24 md:py-32">
-      <Photo seed={seed} className="absolute inset-0 -z-10 opacity-35" />
+      <Photo seed={seed} src={image} className="absolute inset-0 -z-10 opacity-35" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-obsidian/80 to-forest/60" />
       <div className="wrap reveal">
         <div className="mb-8 h-px w-16 bg-copper" />

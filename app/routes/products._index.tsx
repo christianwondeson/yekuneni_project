@@ -23,6 +23,7 @@ export default function Products() {
 
   const { data: cats } = useActionQuery("list-categories", {});
   const { data, isLoading, isError, refetch } = useActionQuery("list-products", { q: q || undefined, category: category || undefined, sort });
+  const activeCat = (cats ?? []).find((c: any) => c.slug === category);
   const setCat = (slug: string) => { const n = new URLSearchParams(sp); slug ? n.set("category", slug) : n.delete("category"); setSp(n, { replace: true }); };
   const clear = () => { setText(""); setQ(""); setSort("default"); setSp({}, { replace: true }); };
   const field = "min-h-11 rounded-md border border-line bg-surface px-3 text-sm outline-none transition-colors focus:border-copper";
@@ -31,11 +32,12 @@ export default function Products() {
     <>
       <PageHero
         eyebrow={t("page.catalog.eyebrow")} title={t("page.catalog.title")} sub={t("page.catalog.sub")} seed={1}
+        image={activeCat?.imageUrl ?? "/images/categories/ethiopian-coffee.jpg"}
         crumbs={[{ label: "Home", to: "/" }, { label: t("nav.products") }]}
       />
       <Section className="!pb-10 !pt-14">
         <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-4">
-          {[{ slug: "", name: "VIEW ALL" }, ...(cats ?? [])].map((c: any, i: number) => {
+          {[{ slug: "", name: "VIEW ALL", imageUrl: "/images/categories/spices.jpg" }, ...(cats ?? [])].map((c: any, i: number) => {
             const on = category === c.slug;
             return (
               <button key={c.slug || "all"} type="button" onClick={() => setCat(c.slug)} aria-pressed={on}

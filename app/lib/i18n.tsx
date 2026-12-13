@@ -16,7 +16,7 @@ const en: Dict = {
   "cta.viewAll": "View All Products", "cta.viewProduct": "View Product", "cta.requestInfo": "Request Product Information",
   "hero.eyebrow": "Ethiopian exporter / international trade",
   "hero.title": "Ethiopian Spices, Green Coffee, and Black Cumin for Global Buyers.",
-  "hero.sub": "Yekuneni Import and Export PLC exports Ethiopian spices (including black cumin seed and dry ginger), washed and unwashed (natural) green coffee beans, oil seeds, and pulses from Addis Ababa.",
+  "hero.sub": "Yekuneni Import and Export PLC exports Ethiopian spices (including black cumin seed and dry ginger), washed and unwashed (natural) green coffee beans, and oil seeds from Addis Ababa.",
   "hero.concept": "Conceptual scene — routes are illustrative",
   "intro.eyebrow": "Built around better connections",
   "intro.title": "Bringing the right products closer to the businesses that need them.",
