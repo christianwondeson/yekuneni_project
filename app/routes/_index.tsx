@@ -29,7 +29,7 @@ const WHY = [
 ];
 
 export default function Home() {
-  const { t } = useT();
+  const { t, trCat } = useT();
   const { data: cats } = useActionQuery("list-categories", {});
   const { data: featured } = useActionQuery("list-products", { featured: true });
   const sizes = ["md:col-span-7 aspect-[16/10]", "md:col-span-5 aspect-[4/5] md:mt-24", "md:col-span-5 aspect-[4/5]", "md:col-span-7 aspect-[16/10] md:mt-16"];
@@ -85,21 +85,24 @@ export default function Home() {
           <p className="mt-5 text-lg text-ivory/75">{t("disc.sub")}</p>
         </div>
         <div className="grid gap-6 md:grid-cols-12">
-          {(cats ?? []).slice(0, 4).map((c: any, i: number) => (
-            <Link key={c.id} to={`/categories/${c.slug}`} className={`pcard group relative block overflow-hidden rounded-lg border border-line ${sizes[i]}`}>
-              <div className={i % 2 ? "mask-reveal-x h-full" : "mask-reveal h-full"}>
-                <Photo src={c.imageUrl} seed={i + 1} alt={c.name} className="h-full w-full" />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-scrim/90 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-on-scrim">
-                <div>
-                  <p className="meta !text-copper">0{i + 1}</p>
-                  <h3 className="ptitle mt-1 text-2xl font-bold">{c.name}</h3>
+          {(cats ?? []).slice(0, 4).map((rawCat: any, i: number) => {
+            const c = trCat(rawCat);
+            return (
+              <Link key={c.id} to={`/categories/${c.slug}`} className={`pcard group relative block overflow-hidden rounded-lg border border-line ${sizes[i]}`}>
+                <div className={i % 2 ? "mask-reveal-x h-full" : "mask-reveal h-full"}>
+                  <Photo src={c.imageUrl} seed={i + 1} alt={c.name} className="h-full w-full" />
                 </div>
-                <span className="parrow grid size-10 place-items-center rounded-full border border-copper text-copper" aria-hidden>↗</span>
-              </div>
-            </Link>
-          ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-scrim/90 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-on-scrim">
+                  <div>
+                    <p className="meta !text-copper">0{i + 1}</p>
+                    <h3 className="ptitle mt-1 text-2xl font-bold">{c.name}</h3>
+                  </div>
+                  <span className="parrow grid size-10 place-items-center rounded-full border border-copper text-copper" aria-hidden>↗</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
         <Link to="/products" className="mt-12 inline-flex min-h-12 items-center rounded-md border border-copper px-6 font-semibold text-copper transition-colors hover:bg-copper hover:text-obsidian">{t("cta.viewAll")} →</Link>
       </Section>

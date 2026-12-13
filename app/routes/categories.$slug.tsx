@@ -24,15 +24,16 @@ const INFO = [
 
 export default function Category() {
   const { slug = "" } = useParams();
-  const { t } = useT();
+  const { t, trCat } = useT();
   const { data: cats, isLoading } = useActionQuery("list-categories", {});
   const { data: prods } = useActionQuery("list-products", { category: slug });
-  const cat = (cats ?? []).find((c: any) => c.slug === slug);
+  const rawCat = (cats ?? []).find((c: any) => c.slug === slug);
   if (isLoading) return <div className="pt-20"><PageLoader label={t("common.loading")} /></div>;
-  if (!cat) return <div className="wrap pb-20 pt-44"><StateBox title="Category not found" action={t("cta.viewAll")} onAction={() => (location.href = "/products")} /></div>;
-  const idx = (cats ?? []).indexOf(cat);
+  if (!rawCat) return <div className="wrap pb-20 pt-44"><StateBox title="Category not found" action={t("cta.viewAll")} onAction={() => (location.href = "/products")} /></div>;
+  const cat = trCat(rawCat);
+  const idx = (cats ?? []).indexOf(rawCat);
   const [editorial, closeup, detail] = GALLERY[slug] ?? [];
-  const others = (cats ?? []).filter((c: any) => c.slug !== slug).slice(0, 3);
+  const others = (cats ?? []).filter((c: any) => c.slug !== slug).slice(0, 3).map((c: any) => trCat(c));
 
   return (
     <>

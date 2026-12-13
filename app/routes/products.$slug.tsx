@@ -13,13 +13,13 @@ export function meta() {
 
 export default function ProductDetail() {
   const { slug = "" } = useParams();
-  const { t } = useT();
+  const { t, trProd } = useT();
   const { data: p, isLoading, isError } = useActionQuery("get-product", { slug });
   const { data: related } = useActionQuery("list-products", { category: (p as any)?.categorySlug }, { enabled: !!p } as any);
 
   if (isLoading) return <div className="pt-20"><PageLoader label={t("common.loading")} /></div>;
   if (isError || !p) return <div className="wrap pb-20 pt-44"><StateBox title="Product not found" /></div>;
-  const prod: any = p;
+  const prod: any = trProd(p as any);
   const fields: [string, string | null][] = [
     [t("prod.ref"), prod.reference], [t("prod.cat"), prod.categoryName], [t("prod.type"), prod.productType],
     [t("prod.origin"), prod.origin], [t("prod.maker"), prod.manufacturer], [t("prod.pack"), prod.packaging],

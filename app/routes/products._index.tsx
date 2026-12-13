@@ -13,7 +13,7 @@ export function meta() {
 }
 
 export default function Products() {
-  const { t } = useT();
+  const { t, trCat } = useT();
   const [sp, setSp] = useSearchParams();
   const category = sp.get("category") ?? "";
   const [text, setText] = useState(sp.get("q") ?? "");
@@ -37,7 +37,7 @@ export default function Products() {
       />
       <Section className="!pb-10 !pt-14">
         <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-4">
-          {[{ slug: "", name: t("common.viewAll"), imageUrl: "/images/categories/spices.jpg" }, ...(cats ?? [])].map((c: any, i: number) => {
+          {[{ slug: "", name: t("common.viewAll"), imageUrl: "/images/categories/spices.jpg" }, ...(cats ?? []).map((c: any) => trCat(c))].map((c: any, i: number) => {
             const on = category === c.slug;
             return (
               <button key={c.slug || "all"} type="button" onClick={() => setCat(c.slug)} aria-pressed={on}
@@ -56,7 +56,7 @@ export default function Products() {
           <label className="sr-only" htmlFor="cat">{t("common.allCats")}</label>
           <select id="cat" value={category} onChange={(e) => setCat(e.target.value)} className={field}>
             <option value="">{t("common.allCats")}</option>
-            {(cats ?? []).map((c: any) => <option key={c.id} value={c.slug}>{c.name}</option>)}
+            {(cats ?? []).map((c: any) => <option key={c.id} value={c.slug}>{trCat(c).name}</option>)}
           </select>
           <label className="flex items-center gap-2 text-sm text-sage"><input type="checkbox" checked={sort === "name"} onChange={(e) => setSort(e.target.checked ? "name" : "default")} className="size-4 accent-[hsl(29_47%_54%)]" />{t("common.sort")}</label>
           <button type="button" onClick={clear} className="min-h-11 px-3 text-sm font-semibold text-copper hover:underline">{t("common.clear")}</button>

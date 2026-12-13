@@ -44,7 +44,7 @@ export function ThemeToggle({ theme, onToggle, className = "" }: { theme: SiteTh
 }
 
 export function Header() {
-  const { t } = useT();
+  const { t, trCat } = useT();
   const { theme, setTheme } = useSiteTheme();
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
   const [scrolled, setScrolled] = useState(false);
@@ -83,7 +83,7 @@ export function Header() {
                 <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 translate-y-2 rounded-lg border border-line bg-surface p-2 opacity-0 shadow-2xl transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   {(cats ?? []).map((c: any) => (
                     <Link key={c.id} to={`/categories/${c.slug}`} className="meta block rounded px-3 py-2.5 !text-ivory transition-colors hover:bg-forest">
-                      {c.name}
+                      {trCat(c).name}
                     </Link>
                   ))}
                 </div>
@@ -116,7 +116,7 @@ export function Header() {
             ))}
             <div className="mt-4 flex flex-wrap gap-2">
               {(cats ?? []).map((c: any) => (
-                <Link key={c.id} to={`/categories/${c.slug}`} className="meta rounded border border-line px-3 py-2.5">{c.name}</Link>
+                <Link key={c.id} to={`/categories/${c.slug}`} className="meta rounded border border-line px-3 py-2.5">{trCat(c).name}</Link>
               ))}
             </div>
             <div className="mt-6 flex items-center gap-3">

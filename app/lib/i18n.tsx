@@ -400,12 +400,210 @@ const ti: Dict = {
   "faq.ans": "ዝተረጋገጸ ሓበሬታ ንምርካብ ዝርዝር ምርቲ፣ ዓቐንን መዕረፍን ናብቲ ኣብ ኣዲስ ኣበባ ዘሎ ጉጅለና ስደዱ።",
 };
 
+type LocalizedItem = { name: string; description: string; productType?: string; origin?: string; packaging?: string };
+
+const CAT_I18N: Record<Lang, Record<string, { name: string; description: string }>> = {
+  en: {},
+  am: {
+    spices: {
+      name: "ቅመማ ቅመሞች",
+      description: "በYekuneni የመላክ ዝርዝር ውስጥ የሚገኙ የኢትዮጵያ ቅመማ ቅመሞች። ዓይነት፣ ዝርዝር፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+    "green-coffee": {
+      name: "አረንጓዴ ቡና",
+      description: "ለመላክ የተዘጋጀ የኢትዮጵያ አረንጓዴ አረቢካ ቡና — በታጠበና ባልታጠበ (ተፈጥሯዊ) ዘዴ ይገኛል።",
+    },
+    "oil-seeds": {
+      name: "የቅባት እህሎች",
+      description: "በYekuneni የመላክ ዝርዝር ውስጥ የሚገኙ የቅባት እህሎች። ዓይነት፣ ዝርዝር፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+  },
+  om: {
+    spices: {
+      name: "Mi'eessituuwwan",
+      description: "Mi'eessituuwwan Itoophiyaa tarree ergaa Yekuneni keessatti argaman. Gosa, ibsa, madda fi dhiyeessiin gaaffiin mirkanaa'u.",
+    },
+    "green-coffee": {
+      name: "Buna Magariisaa",
+      description: "Buna Arabica magariisaa Itoophiyaa ergaaf qophaa'e — mala dhiquu fi uumamaan (kan hin dhiqamin) ni argama.",
+    },
+    "oil-seeds": {
+      name: "Sanyii Zayitaa",
+      description: "Sanyii zayitaa tarree ergaa Yekuneni keessatti argaman. Gosa, ibsa, madda fi dhiyeessiin gaaffiin mirkanaa'u.",
+    },
+  },
+  ti: {
+    spices: {
+      name: "ቅመማ ቅመም",
+      description: "ኣብ ዝርዝር ምልኣኽ Yekuneni ዝርከቡ ናይ ኢትዮጵያ ቅመማ ቅመም። ዓይነት፣ ዝርዝር፣ መበቆልን ኣቕርቦትን ብሕቶ ይረጋገጹ።",
+    },
+    "green-coffee": {
+      name: "ሓምላይ ቡን",
+      description: "ንምልኣኽ ዝተዳለወ ናይ ኢትዮጵያ ሓምላይ ኣረቢካ ቡን — ብዝተሓጽበን ዘይተሓጽበን (ተፈጥሮኣዊ) ኣገባብ ይርከብ።",
+    },
+    "oil-seeds": {
+      name: "ናይ ዘይቲ ዘርእታት",
+      description: "ኣብ ዝርዝር ምልኣኽ Yekuneni ዝርከቡ ናይ ዘይቲ ዘርእታት። ዓይነት፣ ዝርዝር፣ መበቆልን ኣቕርቦትን ብሕቶ ይረጋገጹ።",
+    },
+  },
+};
+
+const PROD_I18N: Record<Lang, Record<string, LocalizedItem>> = {
+  en: {},
+  am: {
+    "washed-green-coffee": {
+      name: "የታጠበ አረንጓዴ ቡና",
+      productType: "አረንጓዴ ቡና (የታጠበ)",
+      origin: "ኢትዮጵያ",
+      packaging: "60 ኪ.ግ የጁት ጆንያ / GrainPro (ይረጋገጣል)",
+      description: "ለመላክ የተዘጋጀ በእጥበት የተቀነባበረ የኢትዮጵያ አረንጓዴ አረቢካ ቡና። ደረጃ፣ መጠን፣ እርጥበትና መነሻ በጥያቄ ይረጋገጣሉ።",
+    },
+    "unwashed-natural-green-coffee": {
+      name: "ያልታጠበ (ተፈጥሯዊ) አረንጓዴ ቡና",
+      productType: "አረንጓዴ ቡና (ያልታጠበ / ተፈጥሯዊ)",
+      origin: "ኢትዮጵያ",
+      packaging: "60 ኪ.ግ የጁት ጆንያ / GrainPro (ይረጋገጣል)",
+      description: "በፀሐይ የደረቀ ተፈጥሯዊ (ያልታጠበ) የኢትዮጵያ አረንጓዴ አረቢካ ቡና። ደረጃ፣ እርጥበትና መነሻ በጥያቄ ይረጋገጣሉ።",
+    },
+    "black-cumin-seed": {
+      name: "ጥቁር አዝሙድ",
+      productType: "ቅመም",
+      origin: "ኢትዮጵያ",
+      description: "የኢትዮጵያ ጥቁር አዝሙድ ዝርዝር። ደረጃ፣ ንጽህና፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+    "dry-ginger": {
+      name: "ደረቅ ዝንጅብል",
+      productType: "ቅመም",
+      origin: "ኢትዮጵያ",
+      description: "የደረቀ ዝንጅብል ዝርዝር። ደረጃ፣ የማድረቂያ ዘዴ፣ ማሸጊያ፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+    "sesame-seed": {
+      name: "ሰሊጥ",
+      productType: "የቅባት እህል",
+      origin: "ኢትዮጵያ",
+      description: "የሰሊጥ ናሙና ዝርዝር። ደረጃ፣ ንጽህና፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+    "niger-seed": {
+      name: "ኑግ",
+      productType: "የቅባት እህል",
+      origin: "ኢትዮጵያ",
+      description: "የኑግ ናሙና ዝርዝር። ደረጃ፣ ንጽህና፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+    "spice-blend": {
+      name: "የቅመማ ቅመም ድብልቅ",
+      productType: "ቅመም",
+      origin: "ኢትዮጵያ",
+      description: "የቅመማ ቅመም ድብልቅ ናሙና ዝርዝር። ግብዓቶች፣ ደረጃ፣ መነሻና አቅርቦት በጥያቄ ይረጋገጣሉ።",
+    },
+  },
+  om: {
+    "washed-green-coffee": {
+      name: "Buna Magariisaa Dhiquun Qophaa'e",
+      productType: "Buna magariisaa (Dhiquun)",
+      origin: "Itoophiyaa",
+      packaging: "Borsaa juutii kg 60 / GrainPro (ni mirkanaa'a)",
+      description: "Buna Arabica magariisaa Itoophiyaa mala dhiquutiin ergaaf qophaa'e. Sadarkaan, hangii fi maddi gaaffiin mirkanaa'u.",
+    },
+    "unwashed-natural-green-coffee": {
+      name: "Buna Magariisaa Uumamaa (Hin Dhiqamin)",
+      productType: "Buna magariisaa (Uumamaa / Hin dhiqamin)",
+      origin: "Itoophiyaa",
+      packaging: "Borsaa juutii kg 60 / GrainPro (ni mirkanaa'a)",
+      description: "Buna Arabica magariisaa Itoophiyaa aduudhaan goge (kan hin dhiqamin) ergaaf qophaa'e.",
+    },
+    "black-cumin-seed": {
+      name: "Abasuuda Gurraacha",
+      productType: "Mi'eessituu",
+      origin: "Itoophiyaa",
+      description: "Tarree abasuuda gurraachaa. Sadarkaan, qulqullinni, maddii fi dhiyeessiin ni mirkanaa'a.",
+    },
+    "dry-ginger": {
+      name: "Jinjibila Gogaa",
+      productType: "Mi'eessituu",
+      origin: "Itoophiyaa",
+      description: "Tarree jinjibila gogaa. Sadarkaan, mala gogsuu, saamsaan, maddii fi dhiyeessiin ni mirkanaa'a.",
+    },
+    "sesame-seed": {
+      name: "Saliixii (Seesaamii)",
+      productType: "Sanyii zayitaa",
+      origin: "Itoophiyaa",
+      description: "Tarree saliixii. Sadarkaan, qulqullinni, maddii fi dhiyeessiin ni mirkanaa'a.",
+    },
+    "niger-seed": {
+      name: "Nuugii (Sanyii Nuugii)",
+      productType: "Sanyii zayitaa",
+      origin: "Itoophiyaa",
+      description: "Tarree nuugii. Sadarkaan, qulqullinni, maddii fi dhiyeessiin ni mirkanaa'a.",
+    },
+    "spice-blend": {
+      name: "Makaa Mi'eessituuwwanii",
+      productType: "Mi'eessituu",
+      origin: "Itoophiyaa",
+      description: "Tarree makaa mi'eessituuwwanii. Qabiyyeen, sadarkaan, maddii fi dhiyeessiin ni mirkanaa'a.",
+    },
+  },
+  ti: {
+    "washed-green-coffee": {
+      name: "ዝተሓጽበ ሓምላይ ቡን",
+      productType: "ሓምላይ ቡን (ዝተሓጽበ)",
+      origin: "ኢትዮጵያ",
+      packaging: "60 ኪ.ግ ጁት ሳንጣ / GrainPro (ክረጋገጽ እዩ)",
+      description: "ንምልኣኽ ብምሕጻብ ዝተዳለወ ናይ ኢትዮጵያ ሓምላይ ኣረቢካ ቡን። ደረጃ፣ ርጥበትን መበቆልን ብሕቶ ይረጋገጹ።",
+    },
+    "unwashed-natural-green-coffee": {
+      name: "ዘይተሓጽበ (ተፈጥሮኣዊ) ሓምላይ ቡን",
+      productType: "ሓምላይ ቡን (ዘይተሓጽበ / ተፈጥሮኣዊ)",
+      origin: "ኢትዮጵያ",
+      packaging: "60 ኪ.ግ ጁት ሳንጣ / GrainPro (ክረጋገጽ እዩ)",
+      description: "ብጸሓይ ዝነቐጸ ተፈጥሮኣዊ (ዘይተሓጽበ) ናይ ኢትዮጵያ ሓምላይ ኣረቢካ ቡን ንምልኣኽ ዝተዳለወ።",
+    },
+    "black-cumin-seed": {
+      name: "ጸሊም ኣዝሙድ",
+      productType: "ቅመም",
+      origin: "ኢትዮጵያ",
+      description: "ዝርዝር ጸሊም ኣዝሙድ። ደረጃ፣ ጽሬት፣ መበቆልን ኣቕርቦትን ብሕቶ ይረጋገጹ።",
+    },
+    "dry-ginger": {
+      name: "ደረቕ ጅንጅብል",
+      productType: "ቅመም",
+      origin: "ኢትዮጵያ",
+      description: "ዝርዝር ደረቕ ጅንጅብል። ደረጃ፣ ኣገባብ ምንቃጽ፣ ማሸጊያ፣ መበቆልን ኣቕርቦትን ይረጋገጹ።",
+    },
+    "sesame-seed": {
+      name: "ሰሊጥ",
+      productType: "ናይ ዘይቲ ዘርኢ",
+      origin: "ኢትዮጵያ",
+      description: "ዝርዝር ሰሊጥ። ደረጃ፣ ጽሬት፣ መበቆልን ኣቕርቦትን ብሕቶ ይረጋገጹ።",
+    },
+    "niger-seed": {
+      name: "ኑግ",
+      productType: "ናይ ዘይቲ ዘርኢ",
+      origin: "ኢትዮጵያ",
+      description: "ዝርዝር ኑግ። ደረጃ፣ ጽሬት፣ መበቆልን ኣቕርቦትን ብሕቶ ይረጋገጹ።",
+    },
+    "spice-blend": {
+      name: "ድብልቕ ቅመማ ቅመም",
+      productType: "ቅመም",
+      origin: "ኢትዮጵያ",
+      description: "ዝርዝር ድብልቕ ቅመማ ቅመም። ትሕዝቶ፣ ደረጃ፣ መበቆልን ኣቕርቦትን ይረጋገጹ።",
+    },
+  },
+};
+
 const DICTS: Record<Lang, Dict> = { en, am, om, ti };
 
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string }>({
+const Ctx = createContext<{
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: (k: string) => string;
+  trCat: <T extends { slug?: string; name: string; description?: string }>(c: T) => T;
+  trProd: <T extends { slug?: string; name: string; description?: string; categorySlug?: string; categoryName?: string; productType?: string | null; origin?: string | null; packaging?: string | null }>(p: T) => T;
+}>({
   lang: "en",
   setLang: () => {},
   t: (k) => en[k] ?? k,
+  trCat: (c) => c,
+  trProd: (p) => p,
 });
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
@@ -422,6 +620,25 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("lang", l);
   };
   const t = (k: string) => DICTS[lang][k] ?? en[k] ?? k;
-  return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
+  const trCat = <T extends { slug?: string; name: string; description?: string }>(c: T): T => {
+    if (lang === "en" || !c.slug) return c;
+    const hit = CAT_I18N[lang][c.slug];
+    return hit ? { ...c, name: hit.name, description: hit.description } : c;
+  };
+  const trProd = <T extends { slug?: string; name: string; description?: string; categorySlug?: string; categoryName?: string; productType?: string | null; origin?: string | null; packaging?: string | null }>(p: T): T => {
+    if (lang === "en") return p;
+    const hit = p.slug ? PROD_I18N[lang][p.slug] : undefined;
+    const catHit = p.categorySlug ? CAT_I18N[lang][p.categorySlug] : undefined;
+    return {
+      ...p,
+      name: hit?.name ?? p.name,
+      description: hit?.description ?? p.description,
+      categoryName: catHit?.name ?? p.categoryName,
+      productType: hit?.productType ?? p.productType,
+      origin: hit?.origin ?? p.origin,
+      packaging: hit?.packaging ?? p.packaging,
+    };
+  };
+  return <Ctx.Provider value={{ lang, setLang, t, trCat, trProd }}>{children}</Ctx.Provider>;
 }
 export const useT = () => useContext(Ctx);

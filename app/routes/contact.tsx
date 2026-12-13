@@ -75,7 +75,7 @@ function validateCellPhone(raw: string, dialCode: string): { formatted?: string;
 }
 
 export default function Contact() {
-  const { t } = useT();
+  const { t, trCat } = useT();
   const [sp] = useSearchParams();
   const { data: cats } = useActionQuery("list-categories", {});
   const create = useActionMutation("create-inquiry");
@@ -207,7 +207,7 @@ export default function Contact() {
                       <label htmlFor="category" className="text-sm font-semibold">{t("form.category")}</label>
                       <select id="category" name="category" defaultValue={sp.get("category") ?? ""} className={`${base} border-line`}>
                         <option value="">—</option>
-                        {(cats ?? []).map((c: any) => <option key={c.id} value={c.name}>{c.name}</option>)}
+                        {(cats ?? []).map((c: any) => <option key={c.id} value={c.name}>{trCat(c).name}</option>)}
                       </select>
                     </div>
                     <div className="pop-in">{field("productName", t("form.productName"), { defaultValue: sp.get("product") ?? "" })}</div>
