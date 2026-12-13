@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 
 import { Photo } from "@/components/site/Photo";
 import { ProductCard } from "@/components/site/ProductCard";
-import { CtaBand, Eyebrow, PageHero, Section, StateBox } from "@/components/site/ui";
+import { CtaBand, Eyebrow, PageHero, PageLoader, Section, StateBox } from "@/components/site/ui";
 import { useT } from "@/lib/i18n";
 
 export function meta() {
@@ -28,7 +28,7 @@ export default function Category() {
   const { data: cats, isLoading } = useActionQuery("list-categories", {});
   const { data: prods } = useActionQuery("list-products", { category: slug });
   const cat = (cats ?? []).find((c: any) => c.slug === slug);
-  if (isLoading) return <div className="min-h-[60vh] pt-40"><div className="wrap"><div className="h-10 w-64 animate-pulse bg-surface" /></div></div>;
+  if (isLoading) return <div className="pt-20"><PageLoader label={t("common.loading")} /></div>;
   if (!cat) return <div className="wrap pb-20 pt-44"><StateBox title="Category not found" action={t("cta.viewAll")} onAction={() => (location.href = "/products")} /></div>;
   const idx = (cats ?? []).indexOf(cat);
   const [editorial, closeup, detail] = GALLERY[slug] ?? [];

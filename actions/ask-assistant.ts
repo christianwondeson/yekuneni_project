@@ -77,7 +77,7 @@ export default defineAction({
       matchesAny(rawTokens, ["contact", "email", "phone", "address", "whatsapp", "office", "call"])
     ) {
       out.push({
-        text: "You can reach our team in Addis Ababa (Bole Road, Aberus Building, Room No. 505/B) by phone (+251 91 145 7087 / +251 91 125 9775) or through the enquiry form on the Contact page.",
+        text: "You can reach our team in Addis Ababa (Bole Road, Aberus Building, Room No. 505/B) by email (Yekuneniplc@gmail.com), phone (+251 91 145 7087 / +251 91 125 9775), or through the enquiry form on the Contact page.",
         source: "Contact page",
         href: "/contact",
       });

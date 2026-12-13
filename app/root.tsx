@@ -53,6 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           content="black-translucent"
         />
         <meta name="apple-mobile-web-app-title" content={APP_TITLE} />
+        <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -81,6 +82,17 @@ function DbSyncSetup() {
     ignoreSource: TAB_ID,
   });
   return null;
+}
+
+export function HydrateFallback() {
+  return (
+    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-obsidian px-6 text-ivory" role="status" aria-label="Loading">
+      <span className="font-sans text-sm font-extrabold tracking-[0.28em] text-ivory/90">YEKUNENI</span>
+      <div className="mt-5 h-px w-36 overflow-hidden bg-line">
+        <div className="h-full w-1/2 animate-[pulse_1.2s_ease-in-out_infinite] bg-copper" />
+      </div>
+    </div>
+  );
 }
 
 export default function Root() {

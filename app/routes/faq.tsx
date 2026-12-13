@@ -1,4 +1,5 @@
 import { CtaBand, Eyebrow, Faq, PageHero, Section } from "@/components/site/ui";
+import { useT } from "@/lib/i18n";
 
 export function meta() { return [{ title: "FAQ — Yekuneni" }]; }
 
@@ -12,20 +13,27 @@ const GROUPS: [string, string[]][] = [
 ];
 
 export default function FaqPage() {
+  const { t } = useT();
+  const groups: [string, string[]][] = [
+    [t("faq.g1"), [t("faq.q1"), t("faq.q2"), t("faq.q3")]],
+    [t("faq.g2"), [t("faq.q4"), t("faq.q5"), t("faq.q6")]],
+    [t("faq.g3"), [t("faq.q7"), t("faq.q8")]],
+    [t("faq.g4"), [t("faq.q9")]],
+  ];
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Questions About Our Import Services?" sub="Find useful information about products, requirements and business enquiries." seed={2} image="/images/categories/spices.jpg" crumbs={[{ label: "Home", to: "/" }, { label: "FAQ" }]} />
+      <PageHero eyebrow={t("faq.eyebrow")} title={t("faq.title")} sub={t("faq.sub")} seed={2} image="/images/categories/spices.jpg" crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.faq") }]} />
       <Section>
         <div className="space-y-16">
-          {GROUPS.map(([g, qs]) => (
-            <div key={g} className="grid gap-8 md:grid-cols-12">
+          {groups.map(([g, qs], gi) => (
+            <div key={gi} className="grid gap-8 md:grid-cols-12">
               <div className="md:col-span-3"><Eyebrow>{g}</Eyebrow></div>
-              <div className="md:col-span-9"><Faq items={qs.map((q) => ({ q, a: ed }))} /></div>
+              <div className="md:col-span-9"><Faq items={qs.map((q) => ({ q, a: t("faq.ans") }))} /></div>
             </div>
           ))}
         </div>
       </Section>
-      <CtaBand title="Still Have a Question?" cta="Contact Our Team" />
+      <CtaBand title={t("ctaband.title")} cta={t("cta.quote")} />
     </>
   );
 }

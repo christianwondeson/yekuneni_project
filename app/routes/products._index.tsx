@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 
 import { Photo } from "@/components/site/Photo";
 import { ProductCard } from "@/components/site/ProductCard";
-import { CtaBand, PageHero, Section, StateBox } from "@/components/site/ui";
+import { CtaBand, PageHero, PageLoader, Section, StateBox } from "@/components/site/ui";
 import { Link } from "react-router";
 import { useT } from "@/lib/i18n";
 
@@ -33,11 +33,11 @@ export default function Products() {
       <PageHero
         eyebrow={t("page.catalog.eyebrow")} title={t("page.catalog.title")} sub={t("page.catalog.sub")} seed={1}
         image={activeCat?.imageUrl ?? "/images/categories/ethiopian-coffee.jpg"}
-        crumbs={[{ label: "Home", to: "/" }, { label: t("nav.products") }]}
+        crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.products") }]}
       />
       <Section className="!pb-10 !pt-14">
         <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-4">
-          {[{ slug: "", name: "VIEW ALL", imageUrl: "/images/categories/spices.jpg" }, ...(cats ?? [])].map((c: any, i: number) => {
+          {[{ slug: "", name: t("common.viewAll"), imageUrl: "/images/categories/spices.jpg" }, ...(cats ?? [])].map((c: any, i: number) => {
             const on = category === c.slug;
             return (
               <button key={c.slug || "all"} type="button" onClick={() => setCat(c.slug)} aria-pressed={on}
@@ -65,9 +65,7 @@ export default function Products() {
       <Section className="!pt-4" tone="base">
         <div aria-live="polite">
           {isLoading ? (
-            <div className="grid gap-6 md:grid-cols-3" role="status" aria-label={t("common.loading")}>
-              {[0, 1, 2].map((i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-lg bg-surface" />)}
-            </div>
+            <PageLoader label={t("common.loading")} />
           ) : isError ? (
             <StateBox title={t("form.error")} action="Retry" onAction={() => refetch()} />
           ) : !data?.length ? (

@@ -1,7 +1,7 @@
 {
-  "name": "App",
-  "short_name": "App",
-  "description": "Agent-Native app starter ready to customize",
+  "name": "Yekuneni",
+  "short_name": "Yekuneni",
+  "description": "Yekuneni Import and Export PLC — Ethiopian spices, green coffee, and oil seeds.",
   "start_url": "./",
   "background_color": "#111111",
   "theme_color": "#18181B",

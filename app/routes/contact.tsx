@@ -127,13 +127,13 @@ export default function Contact() {
   const pending = t("contact.pending");
   return (
     <>
-      <PageHero eyebrow={t("contact.eyebrow")} title={t("contact.title")} sub={t("contact.sub")} seed={2} image="/images/categories/ethiopian-coffee.jpg" crumbs={[{ label: "Home", to: "/" }, { label: t("nav.contact") }]} />
+      <PageHero eyebrow={t("contact.eyebrow")} title={t("contact.title")} sub={t("contact.sub")} seed={2} image="/images/categories/ethiopian-coffee.jpg" crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.contact") }]} />
       <section className="bg-obsidian py-16 md:py-24">
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <Eyebrow>{t("nav.contact")}</Eyebrow>
             <dl className="divide-y divide-line border-y border-line">
-              {([["Office address", CONTACT.address], ["Business telephone", CONTACT.phone], ["Business email", CONTACT.email], ["WhatsApp", CONTACT.whatsapp], ["Business hours", CONTACT.hours]] as const).map(([l, v]) => (
+              {([[t("contact.office"), CONTACT.address], [t("contact.tel"), CONTACT.phone], [t("contact.emailLabel"), CONTACT.email], [t("contact.whatsapp"), CONTACT.whatsapp], [t("contact.hours"), CONTACT.hours]] as const).map(([l, v]) => (
                 <div key={l} className="py-4"><dt className="meta">{l}</dt><dd className={v ? "mt-1" : "mt-1 text-sage"}>{v || `[${pending}]`}</dd></div>
               ))}
             </dl>

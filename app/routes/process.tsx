@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Photo } from "@/components/site/Photo";
 import { CtaBand, Faq, PageHero, Section } from "@/components/site/ui";
+import { useT } from "@/lib/i18n";
 
 export function meta() { return [{ title: "Import Process — Yekuneni" }]; }
 
@@ -29,9 +30,18 @@ export const PROCESS_FAQ = [
 ];
 
 function ProcessSteps() {
+  const { t } = useT();
+  const stages = [
+    [t("process.s1t"), t("process.s1d")],
+    [t("process.s2t"), t("process.s2d")],
+    [t("process.s3t"), t("process.s3d")],
+    [t("process.s4t"), t("process.s4d")],
+    [t("process.s5t"), t("process.s5d")],
+    [t("process.s6t"), t("process.s6d")],
+  ];
   const [active, setActive] = useState(0);
   const items = useRef<(HTMLLIElement | null)[]>([]);
-  const progress = (active / (STAGES.length - 1)) * 100;
+  const progress = (active / (stages.length - 1)) * 100;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -49,8 +59,8 @@ function ProcessSteps() {
   return (
     <>
       <div className="sticky top-24 z-10 mb-12 flex items-center gap-4 rounded-md border border-line bg-obsidian/85 px-4 py-3 backdrop-blur">
-        <span className="meta shrink-0">Step {String(active + 1).padStart(2, "0")} of {String(STAGES.length).padStart(2, "0")}</span>
-        <span className="truncate font-semibold">{STAGES[active]?.[0]}</span>
+        <span className="meta shrink-0">{t("process.step")} {String(active + 1).padStart(2, "0")} {t("process.of")} {String(stages.length).padStart(2, "0")}</span>
+        <span className="truncate font-semibold">{stages[active]?.[0]}</span>
         <div className="ml-auto hidden h-px w-40 shrink-0 bg-line md:block">
           <div className="h-px bg-copper transition-[width] duration-700 ease-out" style={{ width: `${progress}%` }} />
         </div>
@@ -58,7 +68,7 @@ function ProcessSteps() {
       <ol className="relative">
         <div className="absolute bottom-0 left-[19px] top-0 w-px bg-line md:left-1/2" />
         <div className="absolute left-[19px] top-0 w-px bg-copper transition-[height] duration-700 ease-out md:left-1/2" style={{ height: `${progress}%` }} />
-        {STAGES.map(([h, d], i) => (
+        {stages.map(([h, d], i) => (
           <li
             key={h}
             ref={(el) => { items.current[i] = el; }}
@@ -81,15 +91,16 @@ function ProcessSteps() {
 }
 
 export default function Process() {
+  const { t } = useT();
   return (
     <>
-      <PageHero eyebrow="Import process" title="A Clearer Path from Product Enquiry to Import." sub="Understand the stages involved in discussing product requirements and coordinating an import enquiry with our team." seed={4} image="/images/stock/cargo-containers.jpg" crumbs={[{ label: "Home", to: "/" }, { label: "Import Process" }]} />
+      <PageHero eyebrow={t("process.eyebrow")} title={t("process.title")} sub={t("process.sub")} seed={4} image="/images/stock/cargo-containers.jpg" crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.process") }]} />
       <Section>
-        <p className="meta mb-12 normal-case tracking-normal">Proposed stages — editable placeholders, not confirmed claims about the company's operations.</p>
+        <p className="meta mb-12 normal-case tracking-normal">{t("process.note")}</p>
         <ProcessSteps />
       </Section>
-      <Section tone="forest"><h2 className="mb-10 text-3xl font-extrabold">Common questions</h2><Faq items={PROCESS_FAQ} /></Section>
-      <CtaBand title="Have an import requirement?" cta="Start an Enquiry" />
+      <Section tone="forest"><h2 className="mb-10 text-3xl font-extrabold">{t("process.faqTitle")}</h2><Faq items={PROCESS_FAQ} /></Section>
+      <CtaBand title={t("process.ctaTitle")} cta={t("process.ctaBtn")} />
     </>
   );
 }

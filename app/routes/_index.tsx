@@ -33,6 +33,19 @@ export default function Home() {
   const { data: cats } = useActionQuery("list-categories", {});
   const { data: featured } = useActionQuery("list-products", { featured: true });
   const sizes = ["md:col-span-7 aspect-[16/10]", "md:col-span-5 aspect-[4/5] md:mt-24", "md:col-span-5 aspect-[4/5]", "md:col-span-7 aspect-[16/10] md:mt-16"];
+  const caps = [
+    ["01", t("cap.1")],
+    ["02", t("cap.2")],
+    ["03", t("cap.3")],
+    ["04", t("cap.4")],
+    ["05", t("cap.5")],
+  ];
+  const why = [
+    [t("why.1t"), t("why.1d")],
+    [t("why.2t"), t("why.2d")],
+    [t("why.3t"), t("why.3d")],
+    [t("why.4t"), t("why.4d")],
+  ];
 
   return (
     <>
@@ -107,10 +120,10 @@ export default function Home() {
 
       <Section tone="forest">
         <h2 className="reveal max-w-3xl text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold leading-tight">{t("cap.title")}</h2>
-        <p className="meta mt-4">Editable until the company's actual services are confirmed</p>
+        <p className="meta mt-4">{t("cap.sub")}</p>
         <div className="relative mt-16 grid gap-10 md:grid-cols-5">
           <div className="line-reveal-x absolute left-0 right-0 top-[7px] hidden h-px bg-copper/60 md:block" />
-          {CAPS.map(([n, label]) => (
+          {caps.map(([n, label]) => (
             <div key={n} className="stage relative">
               <span className="relative block size-[15px] rounded-full border-2 border-copper bg-forest" />
               <p className="meta mt-5 !text-copper">{n}</p>
@@ -123,7 +136,7 @@ export default function Home() {
       <Section>
         <Eyebrow>{t("why.title")}</Eyebrow>
         <div className="divide-y divide-line border-y border-line">
-          {WHY.map(([h, d], i) => (
+          {why.map(([h, d], i) => (
             <div key={h} className="reveal grid items-baseline gap-4 py-8 md:grid-cols-12">
               <span className="meta md:col-span-1">0{i + 1}</span>
               <h3 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight md:col-span-6">{h}</h3>

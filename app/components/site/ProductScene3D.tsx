@@ -209,17 +209,17 @@ function createGingerTextures() {
   const skinTex = makeCanvasTexture(
     (sg, s) => {
       const rand = mulberry32(4217);
-      sg.fillStyle = "#dec394";
+      sg.fillStyle = "#9e7e52";
       sg.fillRect(0, 0, s, s);
 
-      // Subtle warm ochre & tan mottling
-      for (let i = 0; i < 180; i++) {
+      // Earthy sun-dried brown-ochre & weathered tan mottling
+      for (let i = 0; i < 200; i++) {
         const x = rand() * s;
         const y = rand() * s;
         const r = 14 + rand() * 38;
         const grad = sg.createRadialGradient(x, y, 2, x, y, r);
-        grad.addColorStop(0, rand() > 0.5 ? "rgba(182, 142, 86, 0.16)" : "rgba(242, 224, 184, 0.18)");
-        grad.addColorStop(1, "rgba(222, 195, 148, 0)");
+        grad.addColorStop(0, rand() > 0.5 ? "rgba(112, 80, 42, 0.24)" : "rgba(182, 148, 102, 0.2)");
+        grad.addColorStop(1, "rgba(158, 126, 82, 0)");
         sg.fillStyle = grad;
         sg.fillRect(x - r, y - r, r * 2, r * 2);
       }
@@ -228,26 +228,26 @@ function createGingerTextures() {
       for (let x = 14; x < s; x += 36) {
         const w = 4 + rand() * 5;
         const off = (rand() - 0.5) * 6;
-        sg.fillStyle = `rgba(128, 94, 52, ${0.28 + rand() * 0.2})`;
+        sg.fillStyle = `rgba(76, 52, 24, ${0.36 + rand() * 0.22})`;
         sg.fillRect(x + off, 0, w, s);
-        sg.fillStyle = `rgba(244, 226, 186, ${0.28 + rand() * 0.16})`;
+        sg.fillStyle = `rgba(192, 160, 114, ${0.26 + rand() * 0.16})`;
         sg.fillRect(x + off + w, 0, 3.5, s);
       }
 
-      // Longitudinal drying shrinkage wrinkles, dark creases & dusty pale-starch flakes
+      // Longitudinal drying shrinkage wrinkles, dark umber creases & dusty tan flecks
       for (let i = 0; i < 1400; i++) {
         const x = rand() * s;
         const y = rand() * s;
         const len = 18 + rand() * 72;
         sg.fillStyle =
-          rand() > 0.42
-            ? `rgba(94, 66, 32, ${0.14 + rand() * 0.18})`
-            : `rgba(246, 234, 206, ${0.14 + rand() * 0.18})`;
+          rand() > 0.4
+            ? `rgba(68, 46, 20, ${0.18 + rand() * 0.2})`
+            : `rgba(196, 168, 124, ${0.14 + rand() * 0.16})`;
         sg.fillRect(x, y, len, 1.1 + rand() * 2);
       }
       // Fine dusty dry-skin flecks
       for (let i = 0; i < 900; i++) {
-        sg.fillStyle = rand() > 0.5 ? "rgba(250, 240, 218, 0.22)" : "rgba(110, 80, 44, 0.16)";
+        sg.fillStyle = rand() > 0.5 ? "rgba(206, 180, 138, 0.2)" : "rgba(78, 54, 26, 0.2)";
         sg.fillRect(rand() * s, rand() * s, 1.2 + rand() * 2.5, 1.2 + rand() * 2.5);
       }
     },
@@ -298,11 +298,11 @@ function createGingerTextures() {
     const r4 = mulberry32(8813);
     const half = s / 2;
     const grad = cg.createRadialGradient(half, half, 12, half, half, half);
-    grad.addColorStop(0, "#f2e5b8");
-    grad.addColorStop(0.55, "#e4cd8e");
-    grad.addColorStop(0.76, "#cfb06a");
-    grad.addColorStop(0.9, "#b89656");
-    grad.addColorStop(1, "#947344");
+    grad.addColorStop(0, "#d4bc82");
+    grad.addColorStop(0.55, "#c0a162");
+    grad.addColorStop(0.76, "#a48347");
+    grad.addColorStop(0.9, "#8c6b39");
+    grad.addColorStop(1, "#6b4f28");
     cg.fillStyle = grad;
     cg.fillRect(0, 0, s, s);
 
@@ -500,11 +500,11 @@ function createCoffeeSurfaceMaps(natural: boolean) {
   const rough = makeCanvasTexture(
     (g, s) => {
       const rand = mulberry32(natural ? 4109 : 3047);
-      g.fillStyle = natural ? "#989898" : "#787878";
+      g.fillStyle = natural ? "#ededed" : "#dedede";
       g.fillRect(0, 0, s, s);
       for (let i = 0; i < 1400; i++) {
-        const v = natural ? 125 + Math.round(rand() * 65) : 95 + Math.round(rand() * 55);
-        g.fillStyle = `rgba(${v},${v},${v},0.3)`;
+        const v = natural ? 215 + Math.round(rand() * 38) : 198 + Math.round(rand() * 44);
+        g.fillStyle = `rgba(${v},${v},${v},0.35)`;
         g.beginPath();
         g.arc(rand() * s, rand() * s, 2 + rand() * 6, 0, Math.PI * 2);
         g.fill();
@@ -593,10 +593,10 @@ function SingleCoffeeBean({ natural }: { natural: boolean }) {
         <MeshStandardMaterial
           vertexColors
           bumpMap={bump}
-          bumpScale={natural ? 0.022 : 0.015}
+          bumpScale={natural ? 0.026 : 0.018}
           roughnessMap={rough}
-          roughness={natural ? 0.58 : 0.44}
-          metalness={0.03}
+          roughness={natural ? 0.94 : 0.88}
+          metalness={0}
         />
       </Mesh>
     </Group>
@@ -653,15 +653,15 @@ function SingleSesameSeed() {
 
       // Authentic pear/teardrop sesame silhouette: narrow pointed apex (+y), fuller base (-y)
       const taper = 1 - 0.56 * Math.max(0, y) - 0.14 * Math.pow(Math.max(0, -y), 2);
-      const edgeProx = Math.exp(-Math.pow(z / 0.18, 2));
-      const faceCenter = Math.exp(-(x * x) / 0.12) * (1 - edgeProx);
+      const edgeProx = Math.exp(-Math.pow(z / 0.22, 2));
+      const faceCenter = Math.exp(-(x * x) / 0.14) * (1 - edgeProx);
 
-      // Distinct raised marginal collar around the perimeter + subtle central face ridge
-      const collar = edgeProx * 0.065;
-      const midRidge = faceCenter * 0.032;
+      // Smooth marginal collar & subtle central face ridge (no discontinuous Math.sign jump)
+      const collar = edgeProx * 0.06;
+      const midRidge = faceCenter * 0.03;
 
-      x = x * 0.74 * taper + Math.sign(x) * collar;
-      z = z * 0.36 * taper + Math.sign(z) * (collar * 0.65 + midRidge);
+      x = x * 0.74 * taper * (1 + collar);
+      z = z * 0.36 * taper * (1 + collar * 0.7 + midRidge);
       y *= 1.24;
 
       pos.setXYZ(i, x, y, z);

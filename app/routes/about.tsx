@@ -1,5 +1,6 @@
 import { Photo } from "@/components/site/Photo";
 import { CtaBand, Eyebrow, PageHero, Section } from "@/components/site/ui";
+import { useT } from "@/lib/i18n";
 
 export function meta() { return [{ title: "About — Yekuneni" }]; }
 
@@ -11,13 +12,14 @@ const TEAM = [
 ];
 
 export default function About() {
+  const { t } = useT();
   return (
     <>
-      <PageHero eyebrow="About Yekuneni" title="International Connections. Business Built on Trust." sub="Discover the people, purpose and approach behind our import business." seed={3} image="/images/stock/container-yard.jpg" crumbs={[{ label: "Home", to: "/" }, { label: "About Us" }]} />
+      <PageHero eyebrow={t("about.eyebrow")} title={t("about.title")} sub={t("about.sub")} seed={3} image="/images/stock/container-yard.jpg" crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.about") }]} />
       <Section>
         <div className="grid gap-12 md:grid-cols-12">
-          <h2 className="reveal text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-tight md:col-span-6">Connecting International Products with Local Business Needs.</h2>
-          <p className="reveal text-lg text-ivory/75 md:col-span-5 md:col-start-8">Editable company description. Founding year, experience, team size, suppliers, customers and import volumes are intentionally left out until the company confirms them.</p>
+          <h2 className="reveal text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-tight md:col-span-6">{t("about.h2")}</h2>
+          <p className="reveal text-lg text-ivory/75 md:col-span-5 md:col-start-8">{t("about.p")}</p>
         </div>
       </Section>
       <Section tone="forest">
@@ -42,13 +44,13 @@ export default function About() {
       </Section>
       <Section tone="forest">
         <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="reveal"><Eyebrow>Ethiopia and international trade</Eyebrow><h2 className="font-display text-4xl leading-tight md:text-5xl">An Ethiopian base. An international outlook.</h2></div>
+          <div className="reveal"><Eyebrow>{t("about.tradeEyebrow")}</Eyebrow><h2 className="font-display text-4xl leading-tight md:text-5xl">{t("about.tradeH2")}</h2></div>
           <div className="mask-reveal-x"><Photo seed={1} src="/images/stock/cargo-containers.jpg" alt="Shipping containers in a yard" className="aspect-[4/3] rounded-lg" /></div>
         </div>
       </Section>
       <Section>
-        <Eyebrow>People</Eyebrow>
-        <p className="meta mb-10 normal-case tracking-normal">Sample profiles — names, roles, locations and contact details are mock data. Replace with confirmed staff before publishing.</p>
+        <Eyebrow>{t("about.people")}</Eyebrow>
+        <p className="meta mb-10 normal-case tracking-normal">{t("about.teamNote")}</p>
         <div className="grid gap-6 md:grid-cols-4">
           {TEAM.map((m, i) => (
             <article key={m.name} className="reveal overflow-hidden rounded-lg border border-line bg-surface/60">
@@ -68,7 +70,7 @@ export default function About() {
           ))}
         </div>
       </Section>
-      <CtaBand title="Let's Build a Stronger Business Connection." cta="Contact Our Team" />
+      <CtaBand title={t("about.ctaTitle")} cta={t("about.ctaBtn")} />
     </>
   );
 }

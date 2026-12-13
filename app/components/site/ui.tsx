@@ -91,6 +91,17 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
+export function PageLoader({ label = "Loading" }: { label?: string }) {
+  return (
+    <div className="flex min-h-[60vh] w-full flex-col items-center justify-center bg-obsidian px-6 py-24 text-ivory" role="status" aria-label={label}>
+      <span className="font-sans text-sm font-extrabold tracking-[0.28em] text-ivory/90">YEKUNENI</span>
+      <div className="mt-5 h-px w-36 overflow-hidden bg-line">
+        <div className="h-full w-1/2 animate-[pulse_1.2s_ease-in-out_infinite] bg-copper" />
+      </div>
+    </div>
+  );
+}
+
 export function StateBox({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
   return (
     <div className="grid place-items-center border border-dashed border-line px-6 py-20 text-center">

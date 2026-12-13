@@ -2,7 +2,7 @@ export const COMPANY = "Yekuneni";
 
 // Placeholders until the company confirms real details.
 export const CONTACT = {
-  email: "",
+  email: "Yekuneniplc@gmail.com",
   phone: "+251 91 145 7087 / +251 91 125 9775",
   whatsapp: "",
   address: "Bole Road, Aberus Building, Room No. 505/B, Addis Ababa",

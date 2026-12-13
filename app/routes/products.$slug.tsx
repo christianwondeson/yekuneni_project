@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router";
 import { Photo } from "@/components/site/Photo";
 import { ProductCard } from "@/components/site/ProductCard";
 import { ProductScene3D } from "@/components/site/ProductScene3D";
-import { Eyebrow, Section, StateBox } from "@/components/site/ui";
+import { Eyebrow, PageLoader, Section, StateBox } from "@/components/site/ui";
 import { useT } from "@/lib/i18n";
 
 export function meta() {
@@ -17,19 +17,19 @@ export default function ProductDetail() {
   const { data: p, isLoading, isError } = useActionQuery("get-product", { slug });
   const { data: related } = useActionQuery("list-products", { category: (p as any)?.categorySlug }, { enabled: !!p } as any);
 
-  if (isLoading) return <div className="wrap pb-24 pt-40"><div className="h-[520px] animate-pulse rounded-lg bg-surface" /></div>;
+  if (isLoading) return <div className="pt-20"><PageLoader label={t("common.loading")} /></div>;
   if (isError || !p) return <div className="wrap pb-20 pt-44"><StateBox title="Product not found" /></div>;
   const prod: any = p;
   const fields: [string, string | null][] = [
-    ["Product reference", prod.reference], ["Category", prod.categoryName], ["Product type", prod.productType],
-    ["Origin", prod.origin], ["Brand / manufacturer", prod.manufacturer], ["Packaging", prod.packaging],
+    [t("prod.ref"), prod.reference], [t("prod.cat"), prod.categoryName], [t("prod.type"), prod.productType],
+    [t("prod.origin"), prod.origin], [t("prod.maker"), prod.manufacturer], [t("prod.pack"), prod.packaging],
   ];
 
   return (
     <>
       <div className="wrap pt-32">
         <nav aria-label="Breadcrumb" className="meta flex flex-wrap gap-2">
-          <Link to="/" className="hover:text-copper">Home</Link>/<Link to="/products" className="hover:text-copper">{t("nav.products")}</Link>/
+          <Link to="/" className="hover:text-copper">{t("nav.home")}</Link>/<Link to="/products" className="hover:text-copper">{t("nav.products")}</Link>/
           <Link to={`/categories/${prod.categorySlug}`} className="hover:text-copper">{prod.categoryName}</Link>/<span className="text-ivory">{prod.name}</span>
         </nav>
       </div>
@@ -40,18 +40,18 @@ export default function ProductDetail() {
             {prod.imageUrl ? <Photo src={prod.imageUrl} seed={1} alt={prod.name} className="mt-4 h-56 w-full rounded-md" /> : null}
           </div>
           <div className="hero-in lg:col-span-2" style={{ "--d": "150ms" } as any}>
-            <Eyebrow>Export product / {prod.categoryName}</Eyebrow>
+            <Eyebrow>{t("prod.exportEyebrow")} / {prod.categoryName}</Eyebrow>
             <h1 className="text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-tight">{prod.name}</h1>
             <p className="mt-5 text-lg text-ivory/80">{prod.description}</p>
             {prod.isPlaceholder ? <p className="meta mt-4 normal-case tracking-normal">Placeholder entry — replace with verified product data.</p> : null}
             <dl className="mt-8 divide-y divide-line border-y border-line">
               {fields.map(([l, v]) => (
-                <div key={l} className="flex justify-between gap-6 py-3.5 text-sm"><dt className="text-sage">{l}</dt><dd className={v ? "text-right font-semibold" : "text-right text-sage/70"}>{v || "Not yet provided"}</dd></div>
+                <div key={l} className="flex justify-between gap-6 py-3.5 text-sm"><dt className="text-sage">{l}</dt><dd className={v ? "text-right font-semibold" : "text-right text-sage/70"}>{v || t("prod.tbd")}</dd></div>
               ))}
             </dl>
             <div className="mt-8">
-              <h2 className="text-xl font-bold">Interested in this product?</h2>
-              <p className="mt-2 text-ivory/75">Tell us what your business requires and reference this product in your enquiry.</p>
+              <h2 className="text-xl font-bold">{t("prod.interested")}</h2>
+              <p className="mt-2 text-ivory/75">{t("prod.interestedSub")}</p>
               <Link to={`/contact?product=${encodeURIComponent(prod.name)}&category=${encodeURIComponent(prod.categoryName)}`} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-copper px-6 font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
             </div>
           </div>
