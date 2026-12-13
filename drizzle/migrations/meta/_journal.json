@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797082228004,
+      "tag": "0000_eminent_microchip",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797170000000,
+      "tag": "0001_real_catalogue_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797180000000,
+      "tag": "0002_category_images",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797190000000,
+      "tag": "0003_product_images",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0004_yekuneni_expertise_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797210000000,
+      "tag": "0005_yekuneni_real_images",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797300000000,
+      "tag": "0006_spice_listings_black_cumin_dry_ginger",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797400000000,
+      "tag": "0007_remove_handcrafts_clothing_category",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797500000000,
+      "tag": "0008_spices_first_ordering",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0009_green_coffee_and_finalized_images",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+INSERT INTO "products" ("id","slug","category_id","name","reference","product_type","description","image_url","is_placeholder","is_featured","sort_order") VALUES
+('p7','black-cumin-seed','cat3','Black Cumin Seed','SAMPLE-SPC-002','Spice','Black cumin seed listing. Grade, purity, origin and availability to be confirmed.','https://cdn.builder.io/api/v1/image/assets%2Fdb085da50e0a435ab837a1858d5df60e%2F9a7fc63c72fa4ee184516430e232ab67?format=webp&width=800&height=1200',true,true,6),
+('p8','dry-ginger','cat3','Dry Ginger','SAMPLE-SPC-003','Spice','Dried ginger listing. Grade, drying method, packaging, origin and availability to be confirmed.','https://cdn.builder.io/api/v1/image/assets%2Fdb085da50e0a435ab837a1858d5df60e%2Fb511e55d67584202b45cde77c0a8b475?format=webp&width=800&height=1200',true,true,7)
+ON CONFLICT ("id") DO NOTHING;
