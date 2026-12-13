@@ -43,7 +43,11 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="wrap meta flex flex-wrap justify-between gap-3 py-5">
           <span>© {new Date().getFullYear()} Yekuneni Import and Export PLC</span>
-          <span>{t("footer.legal")}</span>
+          <div className="flex items-center gap-3">
+            <Link to="/privacy" className="transition-colors hover:text-copper">{t("footer.privacy")}</Link>
+            <span aria-hidden>·</span>
+            <Link to="/terms" className="transition-colors hover:text-copper">{t("footer.terms")}</Link>
+          </div>
         </div>
       </div>
     </footer>
