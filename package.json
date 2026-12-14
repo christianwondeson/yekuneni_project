@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "migrate:production": "tsx scripts/migrate-production.ts && pnpm db:migrate",
+    "build:vercel": "export DATABASE_URL=\"${DATABASE_URL:-${POSTGRES_URL:-}}\" DATABASE_URL_UNPOOLED=\"${DATABASE_URL_UNPOOLED:-${POSTGRES_URL_NON_POOLING:-}}\" && NITRO_PRESET=vercel pnpm build && if [ \"$VERCEL_ENV\" = \"production\" ] && [ -n \"${DATABASE_URL:-${DATABASE_URL_UNPOOLED:-}}\" ]; then pnpm migrate:production; fi",
     "dev": "agent-native dev",
     "build": "agent-native build",
     "start": "agent-native start",
