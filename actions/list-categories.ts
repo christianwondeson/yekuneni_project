@@ -8,6 +8,8 @@ export default defineAction({
   description: "List product categories in display order.",
   schema: z.object({}),
   http: { method: "GET" },
+  requiresAuth: false,
+  readOnly: true,
   run: async () => {
     return getDb()
       .select()

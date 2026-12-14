@@ -8,6 +8,8 @@ export default defineAction({
   description: "Get one product by slug with category and specifications.",
   schema: z.object({ slug: z.string() }),
   http: { method: "GET" },
+  requiresAuth: false,
+  readOnly: true,
   run: async ({ slug }) => {
     const db = getDb();
     const [row] = await db

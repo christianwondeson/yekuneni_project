@@ -14,6 +14,8 @@ export default defineAction({
     sort: z.enum(["name", "default"]).default("default"),
   }),
   http: { method: "GET" },
+  requiresAuth: false,
+  readOnly: true,
   run: async ({ q, category, featured, sort }) => {
     const p = schema.products;
     const c = schema.categories;

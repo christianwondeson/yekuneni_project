@@ -15,6 +15,7 @@ const phoneSchema = clip(40)
 
 export default defineAction({
   description: "Store a business product enquiry / quote request.",
+  requiresAuth: false,
   schema: z.object({
     fullName: clip(120).min(2),
     company: clip(160).min(2),

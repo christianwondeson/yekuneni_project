@@ -57,6 +57,7 @@ function matchesAny(tokens: string[], keywords: string[]): boolean {
 export default defineAction({
   description:
     "Answer a visitor question using only verified site content and catalogue data, with typo-tolerant matching. Refuses prompt-injection attempts.",
+  requiresAuth: false,
   schema: z.object({
     message: z.string().min(1).max(500),
     lang: z.enum(["en", "am", "om", "ti"]).default("en"),
