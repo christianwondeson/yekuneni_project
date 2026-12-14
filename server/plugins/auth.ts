@@ -19,6 +19,7 @@ export default createAuthPlugin({
     "/terms",
   ],
   publicPaths: [
+    "/_agent-native/actions/get-actions-batch",
     "/_agent-native/actions/list-products",
     "/_agent-native/actions/list-categories",
     "/_agent-native/actions/get-product",
