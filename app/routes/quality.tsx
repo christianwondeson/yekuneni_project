@@ -11,22 +11,22 @@ export default function Quality() {
       <Section>
         <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
           {[t("quality.c1"), t("quality.c2"), t("quality.c3"), t("quality.c4")].map((h, i) => (
-            <div key={i} className="reveal bg-obsidian p-10"><p className="meta !text-copper">0{i + 1}</p><h2 className="mt-5 text-2xl font-bold">{h}</h2><p className="mt-3 text-ivory/70">{t("quality.cardDesc")}</p></div>
+            <div key={i} className="reveal bg-obsidian p-6 md:p-8"><p className="meta !text-copper">0{i + 1}</p><h2 className="mt-3 text-xl font-bold md:text-2xl">{h}</h2><p className="mt-2.5 text-sm text-ivory/70 md:text-base">{t("quality.cardDesc")}</p></div>
           ))}
         </div>
       </Section>
       <Section tone="forest">
-        <h2 className="mb-3 text-3xl font-extrabold">{t("quality.docTitle")}</h2>
-        <p className="mb-10 text-ivory/70">{t("quality.docSub")}</p>
+        <h2 className="mb-2.5 text-2xl font-extrabold md:text-3xl">{t("quality.docTitle")}</h2>
+        <p className="mb-6 text-sm text-ivory/70 md:mb-8 md:text-base">{t("quality.docSub")}</p>
         <ul className="divide-y divide-line border-y border-line">
           {[t("quality.d1"), t("quality.d2"), t("quality.d3"), t("quality.d4"), t("quality.d5")].map((x, idx) => (
-            <li key={idx} className="reveal flex items-center justify-between py-5 text-lg"><span>{x}</span><span className="meta">{t("contact.pending")}</span></li>
+            <li key={idx} className="reveal flex flex-wrap items-center justify-between gap-2 py-4 text-sm md:text-base"><span>{x}</span><span className="meta shrink-0">{t("contact.pending")}</span></li>
           ))}
         </ul>
       </Section>
       <Section>
-        <h2 className="mb-6 text-3xl font-extrabold">{t("quality.c3")}</h2>
-        <div className="grid min-h-40 place-items-center rounded-lg border border-dashed border-line p-10 text-center text-sage">{t("quality.cardDesc")}</div>
+        <h2 className="mb-4 text-2xl font-extrabold md:text-3xl">{t("quality.c3")}</h2>
+        <div className="grid min-h-32 place-items-center rounded-lg border border-dashed border-line p-6 text-center text-sm text-sage md:p-8 md:text-base">{t("quality.cardDesc")}</div>
       </Section>
       <CtaBand title={t("ctaband.title")} cta={t("cta.quote")} />
     </>

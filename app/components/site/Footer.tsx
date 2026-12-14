@@ -12,27 +12,28 @@ export function Footer() {
   const a = "block py-1.5 text-sm text-ivory/85 transition-colors hover:text-copper";
   return (
     <footer className="border-t border-line bg-forest">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12">
+      <div className="wrap grid gap-6 py-8 md:grid-cols-12 md:gap-8 md:py-12">
         <div className="md:col-span-5">
           <Wordmark size="footer" />
-          <p className="font-display mt-6 max-w-sm text-3xl leading-tight">{t("footer.statement")}</p>
-          <p className="mt-4 max-w-sm text-sm text-sage">Editable company statement — replace with the confirmed company description.</p>
+          <p className="font-display mt-3.5 max-w-sm text-xl leading-snug md:text-2xl">{t("footer.statement")}</p>
+          <p className="mt-2.5 max-w-sm text-xs text-sage md:text-sm">{t("footer.sub")}</p>
         </div>
         <div className="md:col-span-2">
-          <p className={col}>{t("footer.explore")}</p>
-          <Link className={a} to="/products">{t("nav.products")}</Link>
-          <Link className={a} to="/products">{t("nav.categories")}</Link>
-          <Link className={a} to="/about">{t("nav.about")}</Link>
-          <Link className={a} to="/process">{t("nav.process")}</Link>
-          <Link className={a} to="/quality">{t("nav.quality")}</Link>
-          <Link className={a} to="/faq">{t("nav.faq")}</Link>
-          <Link className={a} to="/contact">{t("nav.contact")}</Link>
+          <p className="meta mb-3 !text-copper">{t("footer.explore")}</p>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/products">{t("nav.products")}</Link>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/products">{t("nav.categories")}</Link>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/about">{t("nav.about")}</Link>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/process">{t("nav.process")}</Link>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/quality">{t("nav.quality")}</Link>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/faq">{t("nav.faq")}</Link>
+          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/contact">{t("nav.contact")}</Link>
         </div>
         <div className="md:col-span-5">
-          <p className={col}>{t("nav.contact")}</p>
-          <dl className="space-y-2 text-sm text-ivory/85">
+          <p className="meta mb-3 !text-copper">{t("nav.contact")}</p>
+          <dl className="space-y-1.5 text-xs text-ivory/85 md:text-sm">
             <div><dt className="meta">{t("footer.email")}</dt><dd>{CONTACT.email || TBC}</dd></div>
             <div><dt className="meta">{t("footer.phone")}</dt><dd>{CONTACT.phone || TBC}</dd></div>
+            {CONTACT.whatsapp ? <div><dt className="meta">{t("contact.whatsapp")}</dt><dd>{CONTACT.whatsapp}</dd></div> : null}
             <div><dt className="meta">{t("footer.office")}</dt><dd>{CONTACT.address || TBC}</dd></div>
           </dl>
           <div className="meta mt-6 flex gap-5">

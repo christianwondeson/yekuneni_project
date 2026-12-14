@@ -35,13 +35,13 @@ export default function Products() {
         image={activeCat?.imageUrl ?? "/images/categories/ethiopian-coffee.jpg"}
         crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.products") }]}
       />
-      <Section className="!pb-10 !pt-14">
-        <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-4">
+      <Section className="!pb-8 !pt-10">
+        <div className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-3">
           {[{ slug: "", name: t("common.viewAll"), imageUrl: "/images/categories/spices.jpg" }, ...(cats ?? []).map((c: any) => trCat(c))].map((c: any, i: number) => {
             const on = category === c.slug;
             return (
               <button key={c.slug || "all"} type="button" onClick={() => setCat(c.slug)} aria-pressed={on}
-                className={`group relative h-28 w-56 shrink-0 overflow-hidden rounded-lg border text-left transition-colors duration-200 ${on ? "border-copper" : "border-line hover:border-ivory/40"}`}>
+                className={`group relative h-20 w-44 shrink-0 overflow-hidden rounded-lg border text-left transition-colors duration-200 sm:h-24 sm:w-48 ${on ? "border-copper" : "border-line hover:border-ivory/40"}`}>
                 <Photo seed={i} src={c.imageUrl} className="absolute inset-0 opacity-60" />
                 <span className="absolute inset-0 bg-gradient-to-t from-scrim/90 to-transparent" />
                 <span className="meta absolute bottom-3 left-3 !text-on-scrim">{c.name}</span>
@@ -80,11 +80,11 @@ export default function Products() {
             </div>
           )}
         </div>
-        <div className="reveal mt-24 grid items-center gap-8 border-t border-line pt-14 md:grid-cols-12">
-          <h2 className="font-display text-4xl md:col-span-5">{t("catalog.need")}</h2>
-          <p className="text-ivory/75 md:col-span-4">{t("catalog.needSub")}</p>
+        <div className="reveal mt-16 grid items-center gap-6 border-t border-line pt-10 md:grid-cols-12">
+          <h2 className="font-display text-2xl md:col-span-5 md:text-3xl">{t("catalog.need")}</h2>
+          <p className="text-sm text-ivory/75 md:col-span-4 md:text-base">{t("catalog.needSub")}</p>
           <div className="md:col-span-3 md:flex md:justify-end">
-            <Link to="/contact" className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md bg-copper px-6 py-3.5 text-center font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
+            <Link to="/contact" className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-md bg-copper px-5 py-2.5 text-center text-sm font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
           </div>
         </div>
       </Section>

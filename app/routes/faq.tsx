@@ -24,9 +24,9 @@ export default function FaqPage() {
     <>
       <PageHero eyebrow={t("faq.eyebrow")} title={t("faq.title")} sub={t("faq.sub")} seed={2} image="/images/categories/spices.jpg" crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.faq") }]} />
       <Section>
-        <div className="space-y-16">
+        <div className="space-y-10 md:space-y-12">
           {groups.map(([g, qs], gi) => (
-            <div key={gi} className="grid gap-8 md:grid-cols-12">
+            <div key={gi} className="grid gap-4 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-3"><Eyebrow>{g}</Eyebrow></div>
               <div className="md:col-span-9"><Faq items={qs.map((q) => ({ q, a: t("faq.ans") }))} /></div>
             </div>

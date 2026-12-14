@@ -85,6 +85,20 @@
       "when": 1797800000000,
       "tag": "0011_remove_pulses_and_cereals",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797900000000,
+      "tag": "0012_client_confirmed_catalogue",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798000000000,
+      "tag": "0013_product_images_and_consistency",
+      "breakpoints": true
     }
   ]
 }

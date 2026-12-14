@@ -27,7 +27,7 @@ export function HeroScene() {
             </div>
           </div>
         </div>
-        <svg viewBox="0 0 600 300" className="absolute bottom-[8%] right-[3%] hidden h-[30%] w-[52%] md:block" fill="none">
+        <svg viewBox="0 0 600 300" className="absolute bottom-[6%] right-[2%] h-[28%] w-[70%] opacity-80 md:bottom-[8%] md:right-[3%] md:h-[30%] md:w-[52%] md:opacity-100" fill="none">
           <path className="route-line" d="M30 230 C 160 60, 360 40, 560 190" stroke="hsl(29 47% 54%)" strokeWidth="1.2" />
           <path className="route-line" style={{ animationDelay: "2.8s" }} d="M90 270 C 220 150, 400 130, 560 190" stroke="hsl(125 7% 67%)" strokeOpacity=".6" strokeWidth="1" />
           <circle cx="560" cy="190" r="4" fill="hsl(29 47% 54%)" />

@@ -54,6 +54,56 @@ function matchesAny(tokens: string[], keywords: string[]): boolean {
   return tokens.some((tok) => keywords.some((kw) => fuzzyWordMatch(tok, kw)));
 }
 
+type CachedCatalogue = {
+  at: number;
+  products: {
+    name: string;
+    slug: string;
+    productType: string | null;
+    description: string;
+    origin: string | null;
+    packaging: string | null;
+    isPlaceholder: boolean;
+    cat: string;
+    catSlug: string;
+  }[];
+  categories: { name: string; slug: string }[];
+};
+
+let catalogueCache: CachedCatalogue | null = null;
+const CACHE_TTL_MS = 60_000;
+
+async function getCatalogue(): Promise<CachedCatalogue> {
+  if (catalogueCache && Date.now() - catalogueCache.at < CACHE_TTL_MS) {
+    return catalogueCache;
+  }
+  const db = getDb();
+  const [products, categories] = await Promise.all([
+    db
+      .select({
+        name: schema.products.name,
+        slug: schema.products.slug,
+        productType: schema.products.productType,
+        description: schema.products.description,
+        origin: schema.products.origin,
+        packaging: schema.products.packaging,
+        isPlaceholder: schema.products.isPlaceholder,
+        cat: schema.categories.name,
+        catSlug: schema.categories.slug,
+      })
+      .from(schema.products)
+      .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
+      .where(eq(schema.products.isPublished, true))
+      .orderBy(asc(schema.products.sortOrder)),
+    db
+      .select({ name: schema.categories.name, slug: schema.categories.slug })
+      .from(schema.categories)
+      .orderBy(asc(schema.categories.sortOrder)),
+  ]);
+  catalogueCache = { at: Date.now(), products, categories };
+  return catalogueCache;
+}
+
 export default defineAction({
   description:
     "Answer a visitor question using only verified site content and catalogue data, with typo-tolerant matching. Refuses prompt-injection attempts.",
@@ -74,11 +124,11 @@ export default defineAction({
     const out: Answer[] = [];
 
     if (
-      hasSub("contact", "email", "phone", "address", "whatsapp", "reach", "ያግኙ", "ርኸቡ", "qunnam", "ኢሜል") ||
-      matchesAny(rawTokens, ["contact", "email", "phone", "address", "whatsapp", "office", "call"])
+      hasSub("contact", "email", "phone", "address", "whatsapp", "hour", "time", "open", "reach", "ያግኙ", "ርኸቡ", "qunnam", "ኢሜል") ||
+      matchesAny(rawTokens, ["contact", "email", "phone", "address", "whatsapp", "office", "call", "hours", "open", "schedule"])
     ) {
       out.push({
-        text: "You can reach our team in Addis Ababa (Bole Road, Aberus Building, Room No. 505/B) by email (Yekuneniplc@gmail.com), phone (+251 91 145 7087 / +251 91 125 9775), or through the enquiry form on the Contact page.",
+        text: "You can reach our team in Addis Ababa (Kolfe Keranio Sub-city, Woreda 02, Ethiopia) Monday – Saturday during working hours by email (Yekuneniplc@gmail.com), phone (+251 911 259 775), WhatsApp (+251 929 131 225), or through the enquiry form on the Contact page.",
         source: "Contact page",
         href: "/contact",
       });
@@ -127,28 +177,7 @@ export default defineAction({
       });
     }
 
-    const db = getDb();
-    const allProducts = await db
-      .select({
-        name: schema.products.name,
-        slug: schema.products.slug,
-        productType: schema.products.productType,
-        description: schema.products.description,
-        origin: schema.products.origin,
-        packaging: schema.products.packaging,
-        isPlaceholder: schema.products.isPlaceholder,
-        cat: schema.categories.name,
-        catSlug: schema.categories.slug,
-      })
-      .from(schema.products)
-      .innerJoin(schema.categories, eq(schema.products.categoryId, schema.categories.id))
-      .where(eq(schema.products.isPublished, true))
-      .orderBy(asc(schema.products.sortOrder));
-
-    const allCategories = await db
-      .select({ name: schema.categories.name, slug: schema.categories.slug })
-      .from(schema.categories)
-      .orderBy(asc(schema.categories.sortOrder));
+    const { products: allProducts, categories: allCategories } = await getCatalogue();
 
     // Score each published product against the query tokens (exact + fuzzy typo/random-char tolerant)
     const scored = allProducts
@@ -198,7 +227,7 @@ export default defineAction({
     ) {
       const prodNames = allProducts.map((p) => p.name).join(", ");
       out.push({
-        text: `Yekuneni Import and Export PLC is an Ethiopian exporter based in Addis Ababa. Our catalogue includes ${prodNames}. Ask about any item, packaging, or how to request a quote.`,
+        text: `Yekuneni Import and Export PLC is an Ethiopian export company with over 15 years of experience, based in Kolfe Keranio, Addis Ababa. Our core exports include spices, washed and natural green coffee (Yirgacheffe, Sidama, Guji, Limu), and beans & pulses (${prodNames}).`,
         source: "About Yekuneni",
         href: "/about",
       });

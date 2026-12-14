@@ -9,7 +9,7 @@ export function meta() { return [{ title: "Import Process — Yekuneni" }]; }
 const STAGE_IMAGES = [
   "/images/categories/spices.jpg",
   "/images/categories/ethiopian-coffee.jpg",
-  "/images/categories/oil-seeds.jpg",
+  "/images/categories/beans-and-pulses.jpg",
   "/images/stock/uscg-container-inspection.jpg",
   "/images/stock/container-yard.jpg",
   "/images/stock/cargo-containers.jpg",
@@ -58,7 +58,7 @@ function ProcessSteps() {
 
   return (
     <>
-      <div className="sticky top-24 z-10 mb-12 flex items-center gap-4 rounded-md border border-line bg-obsidian/85 px-4 py-3 backdrop-blur">
+      <div className="sticky top-16 z-10 mb-8 flex items-center gap-3 rounded-md border border-line bg-obsidian/85 px-3.5 py-2.5 text-sm backdrop-blur md:top-20">
         <span className="meta shrink-0">{t("process.step")} {String(active + 1).padStart(2, "0")} {t("process.of")} {String(stages.length).padStart(2, "0")}</span>
         <span className="truncate font-semibold">{stages[active]?.[0]}</span>
         <div className="ml-auto hidden h-px w-40 shrink-0 bg-line md:block">
@@ -66,19 +66,19 @@ function ProcessSteps() {
         </div>
       </div>
       <ol className="relative">
-        <div className="absolute bottom-0 left-[19px] top-0 w-px bg-line md:left-1/2" />
-        <div className="absolute left-[19px] top-0 w-px bg-copper transition-[height] duration-700 ease-out md:left-1/2" style={{ height: `${progress}%` }} />
+        <div className="absolute bottom-0 left-[17px] top-0 w-px bg-line md:left-1/2" />
+        <div className="absolute left-[17px] top-0 w-px bg-copper transition-[height] duration-700 ease-out md:left-1/2" style={{ height: `${progress}%` }} />
         {stages.map(([h, d], i) => (
           <li
             key={h}
             ref={(el) => { items.current[i] = el; }}
             data-index={i}
-            className={`relative grid gap-6 pb-20 pl-14 transition-opacity duration-500 last:pb-0 md:grid-cols-2 md:gap-24 md:pl-0 ${i <= active ? "opacity-100" : "opacity-40"}`}
+            className={`relative grid gap-5 pb-12 pl-12 transition-opacity duration-500 last:pb-0 md:grid-cols-2 md:gap-20 md:pb-16 md:pl-0 ${i <= active ? "opacity-100" : "opacity-40"}`}
           >
-            <span className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full border border-copper font-mono text-sm transition-colors duration-500 md:left-1/2 md:-translate-x-1/2 ${i <= active ? "bg-copper text-obsidian" : "bg-obsidian text-copper"}`}>0{i + 1}</span>
+            <span className={`absolute left-0 top-0 grid size-9 place-items-center rounded-full border border-copper font-mono text-xs transition-colors duration-500 md:left-1/2 md:-translate-x-1/2 ${i <= active ? "bg-copper text-obsidian" : "bg-obsidian text-copper"}`}>0{i + 1}</span>
             <div className={i % 2 ? "md:order-2" : "md:text-right"}>
-              <h2 className={`text-2xl font-bold transition-colors duration-500 md:text-3xl ${i === active ? "text-copper" : ""}`}>{h}</h2>
-              <p className="mt-3 text-ivory/75 md:inline-block md:max-w-md">{d}</p>
+              <h2 className={`text-xl font-bold transition-colors duration-500 md:text-2xl ${i === active ? "text-copper" : ""}`}>{h}</h2>
+              <p className="mt-2.5 text-sm text-ivory/75 md:inline-block md:max-w-md md:text-base">{d}</p>
             </div>
             <div className={`mask-reveal transition-[filter] duration-700 ${i % 2 ? "md:order-1" : ""} ${i === active ? "" : "grayscale"}`}>
               <Photo seed={i} src={STAGE_IMAGES[i]} alt={h} className="aspect-[16/10] rounded-lg" />
@@ -99,7 +99,7 @@ export default function Process() {
         <p className="meta mb-12 normal-case tracking-normal">{t("process.note")}</p>
         <ProcessSteps />
       </Section>
-      <Section tone="forest"><h2 className="mb-10 text-3xl font-extrabold">{t("process.faqTitle")}</h2><Faq items={PROCESS_FAQ} /></Section>
+      <Section tone="forest"><h2 className="mb-8 text-2xl font-extrabold md:text-3xl">{t("process.faqTitle")}</h2><Faq items={PROCESS_FAQ} /></Section>
       <CtaBand title={t("process.ctaTitle")} cta={t("process.ctaBtn")} />
     </>
   );

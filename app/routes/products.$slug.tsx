@@ -27,32 +27,32 @@ export default function ProductDetail() {
 
   return (
     <>
-      <div className="wrap pt-32">
+      <div className="wrap pt-24 md:pt-28">
         <nav aria-label="Breadcrumb" className="meta flex flex-wrap gap-2">
           <Link to="/" className="hover:text-copper">{t("nav.home")}</Link>/<Link to="/products" className="hover:text-copper">{t("nav.products")}</Link>/
           <Link to={`/categories/${prod.categorySlug}`} className="hover:text-copper">{prod.categoryName}</Link>/<span className="text-ivory">{prod.name}</span>
         </nav>
       </div>
-      <Section className="!pt-10 md:!pt-12">
-        <div className="grid gap-12 lg:grid-cols-5">
+      <Section className="!pt-6 md:!pt-8">
+        <div className="grid gap-8 lg:grid-cols-5">
           <div className="hero-in lg:col-span-3">
             <ProductScene3D name={prod.name} />
-            {prod.imageUrl ? <Photo src={prod.imageUrl} seed={1} alt={prod.name} className="mt-4 h-56 w-full rounded-md" /> : null}
+            {prod.imageUrl ? <Photo src={prod.imageUrl} seed={1} alt={prod.name} className="mt-4 h-48 w-full rounded-md md:h-56" /> : null}
           </div>
           <div className="hero-in lg:col-span-2" style={{ "--d": "150ms" } as any}>
             <Eyebrow>{t("prod.exportEyebrow")} / {prod.categoryName}</Eyebrow>
-            <h1 className="text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-tight">{prod.name}</h1>
-            <p className="mt-5 text-lg text-ivory/80">{prod.description}</p>
+            <h1 className="text-[clamp(1.65rem,3.2vw,2.5rem)] font-extrabold leading-tight">{prod.name}</h1>
+            <p className="mt-4 text-sm text-ivory/80 md:text-base">{prod.description}</p>
             {prod.isPlaceholder ? <p className="meta mt-4 normal-case tracking-normal">Placeholder entry — replace with verified product data.</p> : null}
-            <dl className="mt-8 divide-y divide-line border-y border-line">
+            <dl className="mt-6 divide-y divide-line border-y border-line">
               {fields.map(([l, v]) => (
-                <div key={l} className="flex justify-between gap-6 py-3.5 text-sm"><dt className="text-sage">{l}</dt><dd className={v ? "text-right font-semibold" : "text-right text-sage/70"}>{v || t("prod.tbd")}</dd></div>
+                <div key={l} className="flex justify-between gap-6 py-3 text-sm"><dt className="text-sage">{l}</dt><dd className={v ? "text-right font-semibold" : "text-right text-sage/70"}>{v || t("prod.tbd")}</dd></div>
               ))}
             </dl>
-            <div className="mt-8">
-              <h2 className="text-xl font-bold">{t("prod.interested")}</h2>
-              <p className="mt-2 text-ivory/75">{t("prod.interestedSub")}</p>
-              <Link to={`/contact?product=${encodeURIComponent(prod.name)}&category=${encodeURIComponent(prod.categoryName)}`} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-copper px-6 font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
+            <div className="mt-6">
+              <h2 className="text-lg font-bold">{t("prod.interested")}</h2>
+              <p className="mt-1.5 text-sm text-ivory/75">{t("prod.interestedSub")}</p>
+              <Link to={`/contact?product=${encodeURIComponent(prod.name)}&category=${encodeURIComponent(prod.categoryName)}`} className="mt-4 inline-flex min-h-10 items-center justify-center rounded-md bg-copper px-5 py-2.5 text-sm font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
             </div>
           </div>
         </div>

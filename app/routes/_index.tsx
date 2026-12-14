@@ -49,28 +49,28 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[90vh] items-center overflow-hidden bg-obsidian pt-28">
+      <section className="relative isolate flex min-h-[76vh] items-center overflow-hidden bg-obsidian pb-12 pt-20 md:min-h-[82vh] md:pt-24">
         <HeroScene />
         <div className="wrap relative">
-          <p className="eyebrow hero-in mb-6 max-w-lg" style={{ "--d": "700ms" } as any}>{t("hero.eyebrow")}</p>
-          <h1 className="max-w-3xl text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold leading-[1.02] tracking-tight">
+          <p className="eyebrow hero-in mb-4 max-w-lg" style={{ "--d": "700ms" } as any}>{t("hero.eyebrow")}</p>
+          <h1 className="max-w-3xl text-[clamp(2rem,5vw,3.9rem)] font-extrabold leading-[1.06] tracking-tight">
             <span className="hero-in block" style={{ "--d": "900ms" } as any}>{t("hero.title")}</span>
           </h1>
-          <p className="hero-in mt-8 max-w-xl text-lg text-ivory/85 md:text-xl" style={{ "--d": "1300ms" } as any}>{t("hero.sub")}</p>
-          <div className="hero-in mt-10 flex flex-wrap gap-4" style={{ "--d": "1600ms" } as any}>
-            <Link to="/products" className="inline-flex min-h-12 items-center rounded-md bg-copper px-7 font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.explore")}</Link>
-            <Link to="/process" className="inline-flex min-h-12 items-center rounded-md border border-ivory/30 px-7 font-semibold transition-colors hover:border-copper hover:text-copper">{t("cta.approach")}</Link>
+          <p className="hero-in mt-5 max-w-xl text-base text-ivory/85 md:text-lg" style={{ "--d": "1300ms" } as any}>{t("hero.sub")}</p>
+          <div className="hero-in mt-7 flex flex-wrap gap-3" style={{ "--d": "1600ms" } as any}>
+            <Link to="/products" className="inline-flex min-h-10 items-center rounded-md bg-copper px-5 py-2.5 text-sm font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.explore")}</Link>
+            <Link to="/process" className="inline-flex min-h-10 items-center rounded-md border border-ivory/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-copper hover:text-copper">{t("cta.approach")}</Link>
           </div>
         </div>
       </section>
 
       <Section>
-        <div className="grid items-center gap-14 md:grid-cols-12">
+        <div className="grid items-center gap-10 md:grid-cols-12">
           <div className="reveal md:col-span-5">
             <Eyebrow>{t("intro.eyebrow")}</Eyebrow>
-            <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-tight">{t("intro.title")}</h2>
-            <p className="mt-6 max-w-md text-lg text-ivory/75">{t("intro.body")}</p>
-            <Link to="/about" className="mt-8 inline-flex items-center gap-2 border-b border-copper pb-1 font-semibold text-copper">{t("intro.link")} →</Link>
+            <h2 className="text-[clamp(1.5rem,3vw,2.35rem)] font-extrabold leading-tight">{t("intro.title")}</h2>
+            <p className="mt-4 max-w-md text-sm text-ivory/75 md:text-base">{t("intro.body")}</p>
+            <Link to="/about" className="mt-6 inline-flex items-center gap-2 border-b border-copper pb-1 text-sm font-semibold text-copper">{t("intro.link")} →</Link>
           </div>
           <div className="mask-reveal-x md:col-span-7">
             <Photo seed={3} src="/images/stock/cargo-containers.jpg" alt="Shipping containers stacked in a yard" className="aspect-[5/4] rounded-lg" />
@@ -79,10 +79,10 @@ export default function Home() {
       </Section>
 
       <Section tone="forest">
-        <div className="reveal mb-14 max-w-2xl">
+        <div className="reveal mb-10 max-w-2xl">
           <Eyebrow>{t("disc.eyebrow")}</Eyebrow>
-          <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-tight">{t("disc.title")}</h2>
-          <p className="mt-5 text-lg text-ivory/75">{t("disc.sub")}</p>
+          <h2 className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-tight">{t("disc.title")}</h2>
+          <p className="mt-3.5 text-sm text-ivory/75 md:text-base">{t("disc.sub")}</p>
         </div>
         <div className="grid gap-6 md:grid-cols-12">
           {(cats ?? []).slice(0, 4).map((rawCat: any, i: number) => {
@@ -104,13 +104,13 @@ export default function Home() {
             );
           })}
         </div>
-        <Link to="/products" className="mt-12 inline-flex min-h-12 items-center rounded-md border border-copper px-6 font-semibold text-copper transition-colors hover:bg-copper hover:text-obsidian">{t("cta.viewAll")} →</Link>
+        <Link to="/products" className="mt-9 inline-flex min-h-10 items-center rounded-md border border-copper px-5 py-2 text-sm font-semibold text-copper transition-colors hover:bg-copper hover:text-obsidian">{t("cta.viewAll")} →</Link>
       </Section>
 
       <Section>
-        <div className="reveal mb-14 max-w-2xl">
+        <div className="reveal mb-10 max-w-2xl">
           <Eyebrow>{t("feat.eyebrow")}</Eyebrow>
-          <h2 className="text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold leading-tight">{t("feat.title")}</h2>
+          <h2 className="text-[clamp(1.5rem,3.2vw,2.35rem)] font-extrabold leading-tight">{t("feat.title")}</h2>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {(featured ?? []).slice(0, 6).map((p: any, i: number) => (

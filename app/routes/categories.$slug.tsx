@@ -12,14 +12,14 @@ export function meta() {
 
 const GALLERY: Record<string, (string | undefined)[]> = {
   "green-coffee": ["/images/categories/ethiopian-coffee.jpg", "/images/products/washed-green-coffee.jpg", "/images/products/unwashed-green-coffee.jpg"],
-  spices: ["/images/categories/spices.jpg", "/images/products/black-cumin-seed.jpg", "/images/products/spice-blend.jpg"],
-  "oil-seeds": ["/images/categories/oil-seeds.jpg", "/images/products/sesame-seed.jpg", "/images/products/niger-seed.jpg"],
+  spices: ["/images/categories/spices.jpg", "/images/products/turmeric.jpg", "/images/products/black-cumin-seed.jpg"],
+  "beans-and-pulses": ["/images/categories/beans-and-pulses.jpg", "/images/products/red-kidney-beans.jpg", "/images/products/mung-beans.jpg"],
 };
 
 const INFO = [
-  ["Technical products", "Dimensions, specifications, compatibility"],
-  ["Materials & consumables", "Composition, grade, packaging, handling requirements"],
-  ["Commercial goods", "Variants, order units, labelling"],
+  ["Careful sourcing & selection", "Direct coordination with Ethiopian growers and regional suppliers."],
+  ["Cleaning, grading & moisture", "Attention to cleanliness, moisture content, and foreign matter limits."],
+  ["Export packaging & delivery", "Suitable export-grade packaging prepared to buyer specifications."],
 ];
 
 export default function Category() {
@@ -43,14 +43,18 @@ export default function Category() {
         crumbs={[{ label: "Home", to: "/" }, { label: t("nav.products"), to: "/products" }, { label: cat.name }]}
       />
       <Section>
-        <div className="grid gap-12 md:grid-cols-12">
+        <div className="grid gap-8 md:grid-cols-12">
           <div className="reveal md:col-span-6">
             <Eyebrow>Category introduction</Eyebrow>
-            <p className="font-display text-3xl leading-snug md:text-4xl">{cat.description}</p>
+            <p className="font-display text-2xl leading-snug md:text-3xl">{cat.description}</p>
           </div>
           <dl className="reveal divide-y divide-line border-y border-line md:col-span-5 md:col-start-8">
-            {["Product characteristics", "Commercial applications", "Important information for buyers"].map((l) => (
-              <div key={l} className="py-5"><dt className="meta !text-copper">{l}</dt><dd className="mt-2 text-ivory/70">Editable — add verified details.</dd></div>
+            {[
+              ["Sourcing & preparation", "Careful selection, cleaning, and grading according to buyer specifications."],
+              ["Commercial applications", "Supplied for international importers, wholesalers, distributors, and food processors."],
+              ["Export coordination", "Reliable communication, quality inspection, and export-ready packaging."],
+            ].map(([l, d]) => (
+              <div key={l} className="py-4"><dt className="meta !text-copper">{l}</dt><dd className="mt-1.5 text-sm text-ivory/75 md:text-base">{d}</dd></div>
             ))}
           </dl>
         </div>
@@ -66,10 +70,10 @@ export default function Category() {
         <Section tone="forest">
           <div className="grid gap-12 md:grid-cols-12 md:items-center">
             <div className="reveal md:col-span-6">
-              <Eyebrow>Ethiopian Arabica coffee</Eyebrow>
-              <h2 className="text-[clamp(1.9rem,3.6vw,2.8rem)] font-extrabold">Washed and Unwashed (Natural) green coffee for global buyers.</h2>
-              <p className="mt-6 text-ivory/70">
-                Arabica makes up almost all of Ethiopia&apos;s coffee production, with regional origins such as Sidamo, Yirgacheffe, Harrar, and Guji known for export quality. Yekuneni supplies both washed and unwashed (natural) green coffee beans to order.
+              <Eyebrow>Ethiopian Coffee</Eyebrow>
+              <h2 className="text-[clamp(1.9rem,3.6vw,2.8rem)] font-extrabold">Washed and Natural green coffee from Yirgacheffe, Sidama, Guji, and Limu.</h2>
+              <p className="mt-6 text-ivory/75">
+                Ethiopia, the birthplace of coffee, is renowned worldwide for its exceptional coffee quality, distinctive flavors, and rich heritage. Yekuneni Import and Export PLC supplies both Washed and Natural green coffee beans according to international buyers&apos; requirements.
               </p>
             </div>
             <figure className="reveal md:col-span-6">
@@ -80,16 +84,16 @@ export default function Category() {
         </Section>
       ) : null}
       <Section>
-        <h2 className="reveal mb-12 text-[clamp(1.9rem,3.6vw,2.8rem)] font-extrabold">Products within this category</h2>
+        <h2 className="reveal mb-8 text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold">Products within this category</h2>
         {prods?.length ? (
           <div className="grid gap-6 md:grid-cols-4">{prods.map((p: any, i: number) => <ProductCard key={p.id} p={p} index={i} />)}</div>
         ) : <StateBox title={t("common.noResults")} />}
       </Section>
       <Section tone="forest">
-        <Eyebrow>Category information</Eyebrow>
-        <p className="meta mb-10 normal-case tracking-normal">Fields differ by category. These are adaptable examples, not confirmed product information.</p>
+        <Eyebrow>Our quality commitment</Eyebrow>
+        <p className="meta mb-8 normal-case tracking-normal">Over 15 years of experience supplying international buyers with consistent quality.</p>
         <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
-          {INFO.map(([h, d]) => <div key={h} className="reveal bg-forest p-8"><h3 className="text-xl font-bold">{h}</h3><p className="mt-3 text-ivory/70">{d}</p></div>)}
+          {INFO.map(([h, d]) => <div key={h} className="reveal bg-forest p-6"><h3 className="text-lg font-bold">{h}</h3><p className="mt-2.5 text-sm text-ivory/70">{d}</p></div>)}
         </div>
       </Section>
       <CtaBand title={`Interested in ${cat.name}?`} sub="Share your product requirements with our team." cta="Enquire About This Category" to={`/contact?category=${encodeURIComponent(cat.name)}`} />

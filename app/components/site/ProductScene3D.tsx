@@ -4,7 +4,24 @@ import * as THREE from "three";
 
 import { useT } from "@/lib/i18n";
 
-type Species = "ginger" | "coffee-washed" | "coffee-natural" | "sesame" | "niger" | "cumin" | "spice";
+type Species =
+  | "ginger"
+  | "turmeric"
+  | "korarima"
+  | "thyme"
+  | "fenugreek"
+  | "coriander"
+  | "coffee-washed"
+  | "coffee-natural"
+  | "sesame"
+  | "niger"
+  | "cumin"
+  | "kidney-bean"
+  | "white-bean"
+  | "speckled-bean"
+  | "mung-bean"
+  | "pulses-mix"
+  | "spice";
 
 type Ctl = {
   x: number;
@@ -30,9 +47,19 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 function speciesOf(name: string): Species {
   const n = name.toLowerCase();
+  if (n.includes("turmeric")) return "turmeric";
   if (n.includes("ginger")) return "ginger";
+  if (n.includes("korarima") || n.includes("cardamom")) return "korarima";
+  if (n.includes("thyme")) return "thyme";
+  if (n.includes("fenugreek") || n.includes("abish")) return "fenugreek";
+  if (n.includes("coriander")) return "coriander";
   if (n.includes("coffee")) return n.includes("unwashed") || n.includes("natural") ? "coffee-natural" : "coffee-washed";
   if (n.includes("cumin")) return "cumin";
+  if (n.includes("kidney")) return "kidney-bean";
+  if (n.includes("white")) return "white-bean";
+  if (n.includes("speckled")) return "speckled-bean";
+  if (n.includes("mung")) return "mung-bean";
+  if (n.includes("pulse") || n.includes("bean")) return "pulses-mix";
   if (n.includes("niger")) return "niger";
   if (n.includes("sesame")) return "sesame";
   return "spice";
@@ -780,29 +807,49 @@ function SingleNigerSeed() {
 }
 
 function SingleBlackCumin() {
-  const { tex, bump } = useMemo(() => {
+  const { tex, bump, rough } = useMemo(() => {
     const t = makeCanvasTexture((g, s) => {
       const rand = mulberry32(505);
-      g.fillStyle = "#332e29";
+      // Deep charcoal-obsidian coat with subtle warm mineral highlights on ridges
+      g.fillStyle = "#1c1a18";
       g.fillRect(0, 0, s, s);
-      for (let i = 0; i < 2200; i++) {
-        g.fillStyle = rand() > 0.45 ? "rgba(78,70,60,0.34)" : "rgba(18,16,14,0.38)";
+      // Three subtle ridge highlights along the triquetrous edges
+      for (let k = 0; k < 3; k++) {
+        const cx = (k / 3) * s;
+        const grad = g.createLinearGradient(cx - 20, 0, cx + 20, 0);
+        grad.addColorStop(0, "rgba(0,0,0,0)");
+        grad.addColorStop(0.5, "rgba(62,56,48,0.34)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = grad;
+        g.fillRect(cx - 20, 0, 40, s);
+      }
+      for (let i = 0; i < 2800; i++) {
+        g.fillStyle = rand() > 0.45 ? "rgba(56,50,44,0.35)" : "rgba(10,9,8,0.42)";
         g.beginPath();
-        g.arc(rand() * s, rand() * s, 1 + rand() * 2.6, 0, Math.PI * 2);
+        g.arc(rand() * s, rand() * s, 0.7 + rand() * 1.8, 0, Math.PI * 2);
         g.fill();
       }
     });
+
     const b = makeCanvasTexture(
       (g, s) => {
-        const rand = mulberry32(505);
+        const rand = mulberry32(508);
         g.fillStyle = "#808080";
         g.fillRect(0, 0, s, s);
-        // Reticulate honeycomb pitting characteristic of Nigella sativa seed coat
-        for (let i = 0; i < 2600; i++) {
+        // Fine reticulate honeycomb pitting & transverse drying rugae
+        for (let y = 0; y < s; y += 12) {
+          g.strokeStyle = "rgba(45,45,45,0.35)";
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.moveTo(0, y);
+          g.lineTo(s, y + (rand() - 0.5) * 4);
+          g.stroke();
+        }
+        for (let i = 0; i < 3400; i++) {
           const x = rand() * s;
           const y = rand() * s;
-          const r = 1.4 + rand() * 3.2;
-          g.fillStyle = rand() > 0.45 ? "rgba(30,30,30,0.55)" : "rgba(225,225,225,0.5)";
+          const r = 1.1 + rand() * 2.2;
+          g.fillStyle = rand() > 0.48 ? "rgba(22,22,22,0.68)" : "rgba(220,220,220,0.48)";
           g.beginPath();
           g.arc(x, y, r, 0, Math.PI * 2);
           g.fill();
@@ -811,23 +858,43 @@ function SingleBlackCumin() {
       false,
       true,
     );
-    return { tex: t, bump: b };
+
+    const r = makeCanvasTexture(
+      (g, s) => {
+        const rand = mulberry32(512);
+        g.fillStyle = "#eaeaea";
+        g.fillRect(0, 0, s, s);
+        for (let i = 0; i < 1200; i++) {
+          const v = Math.round(225 + (rand() - 0.5) * 26);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.beginPath();
+          g.arc(rand() * s, rand() * s, 0.9 + rand() * 2.5, 0, Math.PI * 2);
+          g.fill();
+        }
+      },
+      false,
+      true,
+    );
+
+    return { tex: t, bump: b, rough: r };
   }, []);
 
   const geo = useMemo(() => {
-    const g = new THREE.SphereGeometry(1, 64, 52);
+    const g = new THREE.SphereGeometry(1, 72, 60);
     const pos = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) {
       let x = pos.getX(i);
       let y = pos.getY(i);
       let z = pos.getZ(i);
       const angle = Math.atan2(z, x);
-      // 3-sided angular nigella seed with subtle longitudinal ridges & gentle curve
-      const tri = 1 + 0.18 * Math.cos(angle * 3) + 0.04 * Math.cos(angle * 6);
-      const taper = 1 - 0.48 * Math.max(0, y) - 0.14 * Math.pow(Math.max(0, -y), 2);
-      x = x * 0.56 * tri * taper + 0.09 * (y * y);
-      z *= 0.56 * tri * taper;
-      y *= 1.36;
+      // Crisp 3-sided triquetrous Nigella sativa prism with slightly concave faces & sharp ridges
+      const tri = 1 + 0.24 * Math.cos(angle * 3) + 0.06 * Math.cos(angle * 6);
+      const transverse = 1 + 0.018 * Math.sin(y * 18);
+      // Blunt rounded base, sharper apical taper
+      const taper = y > 0 ? Math.max(0.08, 1 - Math.pow(y, 1.15) * 0.88) : Math.max(0.18, 1 - Math.pow(-y, 2.2) * 0.82);
+      x = x * 0.54 * tri * taper * transverse + 0.1 * (y * y);
+      z *= 0.54 * tri * taper * transverse;
+      y *= 1.4;
       pos.setXYZ(i, x, y, z);
     }
     pos.needsUpdate = true;
@@ -836,8 +903,8 @@ function SingleBlackCumin() {
   }, []);
 
   return (
-    <Mesh geometry={geo} rotation={[0.24, 0.35, -0.2]} scale={1.2}>
-      <MeshStandardMaterial map={tex} bumpMap={bump} bumpScale={0.08} roughness={0.78} metalness={0.02} />
+    <Mesh geometry={geo} rotation={[0.24, 0.35, -0.18]} scale={1.18}>
+      <MeshStandardMaterial map={tex} bumpMap={bump} bumpScale={0.095} roughnessMap={rough} roughness={0.92} metalness={0.01} />
     </Mesh>
   );
 }
@@ -963,10 +1030,754 @@ function SingleSpicePod() {
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/* 5. High-Precision Ethiopian Spices & Beans / Pulses                        */
+/* -------------------------------------------------------------------------- */
+
+function SingleTurmeric() {
+  const { skinTex, bumpTex, roughTex, cutTex } = useMemo(() => {
+    const skin = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(3101);
+      // Warm cured earthy-amber base
+      const baseGrad = g.createLinearGradient(0, 0, s, s);
+      baseGrad.addColorStop(0, "#7c4916");
+      baseGrad.addColorStop(0.5, "#945a1c");
+      baseGrad.addColorStop(1, "#6b3c11");
+      g.fillStyle = baseGrad;
+      g.fillRect(0, 0, s, s);
+
+      // Circumferential annular rhizome node rings (along U = x)
+      for (let x = 0; x < s; x += 28) {
+        g.fillStyle = `rgba(42, 20, 6, ${0.26 + rand() * 0.22})`;
+        g.fillRect(x, 0, 5 + rand() * 4, s);
+        g.fillStyle = `rgba(196, 124, 34, ${0.14 + rand() * 0.14})`;
+        g.fillRect(x + 6, 0, 3 + rand() * 3, s);
+      }
+
+      // Dried longitudinal shrinkage wrinkles (along U)
+      for (let i = 0; i < 240; i++) {
+        const y = rand() * s;
+        const len = 18 + rand() * 64;
+        const x = rand() * s;
+        g.strokeStyle = rand() > 0.45 ? "rgba(38, 18, 5, 0.24)" : "rgba(212, 138, 40, 0.16)";
+        g.lineWidth = 0.8 + rand() * 1.4;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + len, y + (rand() - 0.5) * 4);
+        g.stroke();
+      }
+
+      // Fine dusty curcumin / corky speckle
+      for (let i = 0; i < 2200; i++) {
+        g.fillStyle = rand() > 0.5 ? "rgba(205,126,28,0.14)" : "rgba(44,22,7,0.18)";
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.6 + rand() * 2.1, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, true, true);
+
+    const bump = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(3109);
+      g.fillStyle = "#808080";
+      g.fillRect(0, 0, s, s);
+      // Pronounced annular ring grooves + dried longitudinal shrivel creases
+      for (let x = 0; x < s; x += 28) {
+        g.fillStyle = "#484848";
+        g.fillRect(x, 0, 5, s);
+        g.fillStyle = "#a6a6a6";
+        g.fillRect(x + 6, 0, 4, s);
+      }
+      for (let i = 0; i < 320; i++) {
+        const x = rand() * s;
+        const y = rand() * s;
+        g.strokeStyle = rand() > 0.5 ? "#505050" : "#a8a8a8";
+        g.lineWidth = 1 + rand() * 1.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + 14 + rand() * 48, y + (rand() - 0.5) * 5);
+        g.stroke();
+      }
+    }, false, true);
+
+    const rough = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(3115);
+      g.fillStyle = "#e6e6e6";
+      g.fillRect(0, 0, s, s);
+      for (let i = 0; i < 1000; i++) {
+        const v = Math.round(215 + (rand() - 0.5) * 35);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 1 + rand() * 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, false, true);
+
+    const cut = makeCanvasTexture((g, s) => {
+      // Authentic concentric turmeric cross-section: deep saffron-orange pith, cortex ring, corky rim
+      const grad = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s * 0.49);
+      grad.addColorStop(0, "#f08a14");
+      grad.addColorStop(0.42, "#dc6b0c");
+      grad.addColorStop(0.68, "#b84e08");
+      grad.addColorStop(0.86, "#8c3d0c");
+      grad.addColorStop(1, "#5c2d0c");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, s, s);
+      const rand = mulberry32(3121);
+      for (let i = 0; i < 700; i++) {
+        g.fillStyle = rand() > 0.5 ? "rgba(255,172,48,0.16)" : "rgba(110,42,8,0.18)";
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.7 + rand() * 1.8, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, true, false);
+
+    return { skinTex: skin, bumpTex: bump, roughTex: rough, cutTex: cut };
+  }, []);
+
+  const mainCurve = useMemo(
+    () =>
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.38, -0.22, 0.14),
+        new THREE.Vector3(-0.72, 0.08, -0.06),
+        new THREE.Vector3(-0.08, -0.04, 0.06),
+        new THREE.Vector3(0.58, 0.14, -0.05),
+        new THREE.Vector3(1.18, 0.34, 0.08),
+        new THREE.Vector3(1.48, 0.42, 0.12),
+      ]),
+    [],
+  );
+
+  const fingerA = useMemo(
+    () =>
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.22, -0.02, 0.04),
+        new THREE.Vector3(-0.04, 0.48, 0.24),
+        new THREE.Vector3(0.24, 0.86, 0.32),
+      ]),
+    [],
+  );
+
+  const fingerB = useMemo(
+    () =>
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.32, 0.06, -0.02),
+        new THREE.Vector3(0.54, -0.34, -0.26),
+        new THREE.Vector3(0.84, -0.58, -0.34),
+      ]),
+    [],
+  );
+
+  const mainGeo = useMemo(
+    () =>
+      createSolidCurveGeometry(mainCurve, 96, 36, (u, angle) => {
+        // Plump mother-bulb swell around u = 0.32..0.55, tapered ends, annular rings & dried shrivel
+        const bulb = Math.exp(-Math.pow((u - 0.42) / 0.24, 2)) * 0.16;
+        const taper = Math.sin(Math.min(0.96, Math.max(0.06, u)) * Math.PI);
+        const rings = 1 + 0.095 * Math.sin(u * Math.PI * 20) + 0.03 * Math.cos(u * Math.PI * 40);
+        const shrivel = 1 - 0.055 * Math.pow(Math.abs(Math.sin(angle * 7 + u * 5)), 1.3);
+        const lump = 1 + 0.06 * Math.sin(angle * 3 + u * 8);
+        const r = (0.14 + 0.30 * taper + bulb) * rings * shrivel * lump;
+        return { rx: r, ry: r * 0.88 };
+      }),
+    [mainCurve],
+  );
+
+  const fingerAGeo = useMemo(
+    () =>
+      createSolidCurveGeometry(fingerA, 48, 28, (u, angle) => {
+        const taper = Math.sin(Math.min(0.95, Math.max(0.1, 0.18 + u * 0.82)) * Math.PI);
+        const rings = 1 + 0.08 * Math.sin(u * Math.PI * 12);
+        const shrivel = 1 - 0.05 * Math.pow(Math.abs(Math.sin(angle * 6 + u * 4)), 1.3);
+        const r = (0.12 + 0.21 * taper) * rings * shrivel;
+        return { rx: r, ry: r * 0.9 };
+      }),
+    [fingerA],
+  );
+
+  const fingerBGeo = useMemo(
+    () =>
+      createSolidCurveGeometry(fingerB, 42, 26, (u, angle) => {
+        const taper = Math.sin(Math.min(0.95, Math.max(0.1, 0.2 + u * 0.8)) * Math.PI);
+        const rings = 1 + 0.075 * Math.sin(u * Math.PI * 10);
+        const shrivel = 1 - 0.045 * Math.pow(Math.abs(Math.sin(angle * 6 + u * 3)), 1.3);
+        const r = (0.10 + 0.18 * taper) * rings * shrivel;
+        return { rx: r, ry: r * 0.9 };
+      }),
+    [fingerB],
+  );
+
+  const mats = useMemo(
+    () => [
+      new THREE.MeshStandardMaterial({
+        map: skinTex,
+        bumpMap: bumpTex,
+        bumpScale: 0.095,
+        roughnessMap: roughTex,
+        roughness: 0.93,
+        metalness: 0.01,
+      }),
+      new THREE.MeshStandardMaterial({ map: cutTex, bumpMap: bumpTex, bumpScale: 0.035, roughness: 0.78, metalness: 0.02 }),
+      new THREE.MeshStandardMaterial({ map: cutTex, bumpMap: bumpTex, bumpScale: 0.035, roughness: 0.78, metalness: 0.02 }),
+    ],
+    [skinTex, bumpTex, roughTex, cutTex],
+  );
+
+  return (
+    <Group rotation={[0.2, 0.35, -0.08]}>
+      <Mesh geometry={mainGeo} material={mats} />
+      <Mesh geometry={fingerAGeo} material={mats} />
+      <Mesh geometry={fingerBGeo} material={mats} />
+    </Group>
+  );
+}
+
+function SingleKorarima() {
+  const { tex, bump, rough } = useMemo(() => {
+    const t = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(4102);
+      // Warm dried reddish-mahogany husk gradient
+      const grad = g.createLinearGradient(0, 0, 0, s);
+      grad.addColorStop(0, "#3b1b0e");
+      grad.addColorStop(0.45, "#5d2d18");
+      grad.addColorStop(0.85, "#4d2312");
+      grad.addColorStop(1, "#32150a");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, s, s);
+
+      // Three primary darker suture/furrow bands + paler fibrous ridge veins
+      for (let k = 0; k < 3; k++) {
+        const cx = ((k + 0.5) / 3) * s;
+        const band = g.createLinearGradient(cx - 28, 0, cx + 28, 0);
+        band.addColorStop(0, "rgba(0,0,0,0)");
+        band.addColorStop(0.5, "rgba(26,10,4,0.42)");
+        band.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = band;
+        g.fillRect(cx - 28, 0, 56, s);
+      }
+
+      // Fine longitudinal dried vascular fibers & papery striations
+      for (let x = 0; x < s; x += 3) {
+        g.fillStyle = rand() > 0.55 ? "rgba(138,76,40,0.22)" : "rgba(28,12,5,0.26)";
+        g.fillRect(x, 0, 1 + rand() * 1.5, s);
+      }
+
+      // Subtle dry mottling & dusty highlights
+      for (let i = 0; i < 1400; i++) {
+        g.fillStyle = rand() > 0.5 ? "rgba(156,96,54,0.12)" : "rgba(24,10,4,0.16)";
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.7 + rand() * 2, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, true, true);
+
+    const b = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(4105);
+      g.fillStyle = "#808080";
+      g.fillRect(0, 0, s, s);
+      // Crisp longitudinal dried husk wrinkles
+      for (let x = 0; x < s; x += 4) {
+        const v = Math.round(128 + (rand() - 0.5) * 90);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(x, 0, 1.5 + rand() * 1.5, s);
+      }
+      for (let i = 0; i < 1200; i++) {
+        const v = Math.round(128 + (rand() - 0.5) * 60);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.6 + rand() * 1.8, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, false, true);
+
+    const r = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(4111);
+      g.fillStyle = "#e4e4e4";
+      g.fillRect(0, 0, s, s);
+      for (let i = 0; i < 900; i++) {
+        const v = Math.round(220 + (rand() - 0.5) * 28);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 1 + rand() * 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, false, true);
+
+    return { tex: t, bump: b, rough: r };
+  }, []);
+
+  const podGeo = useMemo(() => {
+    const g = new THREE.SphereGeometry(0.92, 72, 60);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      let z = pos.getZ(i);
+      const ny = y / 0.92; // -1..1
+      const angle = Math.atan2(z, x);
+
+      // Authentic Korarima teardrop-spindle profile: plump lower-mid belly, pointed neck at apex
+      const belly = Math.exp(-Math.pow((ny + 0.18) / 0.62, 2));
+      const neckTaper = ny > 0.2 ? Math.max(0.14, 1 - Math.pow((ny - 0.2) / 0.8, 1.4) * 0.86) : 1;
+      const baseTaper = ny < -0.5 ? Math.max(0.22, 1 - Math.pow((-ny - 0.5) / 0.5, 1.5) * 0.78) : 1;
+
+      // 3 distinct rounded-winged longitudinal ribs + 24 fine drying wrinkles
+      const midWeight = Math.max(0.15, 1 - Math.abs(ny) * 0.75);
+      const primaryRibs = 1 + 0.125 * midWeight * Math.cos(angle * 3);
+      const fineWrinkles = 1 + 0.022 * midWeight * Math.sin(angle * 24 + ny * 3.5);
+      const organicWarp = 1 + 0.03 * Math.sin(ny * 4 + angle * 2);
+
+      const radial = (0.52 + 0.44 * belly) * neckTaper * baseTaper * primaryRibs * fineWrinkles * organicWarp;
+      x *= radial;
+      z *= radial;
+      y *= 1.42;
+      // Gentle natural curve along the capsule
+      x += 0.07 * (ny * ny);
+      pos.setXYZ(i, x, y, z);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+
+  const pedicelGeo = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.05, -1.24, 0),
+      new THREE.Vector3(0.02, -1.42, 0.03),
+      new THREE.Vector3(-0.04, -1.58, 0.06),
+    ]);
+    return new THREE.TubeGeometry(curve, 16, 0.055, 10, false);
+  }, []);
+
+  const calyxGeo = useMemo(() => new THREE.ConeGeometry(0.14, 0.22, 9, 1, true), []);
+
+  return (
+    <Group rotation={[0.24, 0.42, 0.14]}>
+      <Mesh geometry={podGeo}>
+        <MeshStandardMaterial
+          map={tex}
+          bumpMap={bump}
+          bumpScale={0.075}
+          roughnessMap={rough}
+          roughness={0.92}
+          metalness={0.01}
+        />
+      </Mesh>
+      {/* Dried fibrous pedicel (stem) at base */}
+      <Mesh geometry={pedicelGeo}>
+        <MeshStandardMaterial color="#3a1e10" roughness={0.95} />
+      </Mesh>
+      {/* Dried calyx collar at pointed apex */}
+      <Mesh geometry={calyxGeo} position={[0.07, 1.32, 0]} rotation={[0.08, 0, -0.1]}>
+        <MeshStandardMaterial color="#422212" roughness={0.94} side={THREE.DoubleSide} />
+      </Mesh>
+    </Group>
+  );
+}
+
+function SingleThyme() {
+  const { leafTex, leafBump } = useMemo(() => {
+    const t = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(4801);
+      g.fillStyle = "#5c6542";
+      g.fillRect(0, 0, s, s);
+      // Central leaf midrib & dried herb mottling
+      g.fillStyle = "rgba(132,126,92,0.45)";
+      g.fillRect(s * 0.48, 0, s * 0.04, s);
+      for (let i = 0; i < 1400; i++) {
+        g.fillStyle = rand() > 0.5 ? "rgba(116,124,84,0.24)" : "rgba(48,54,32,0.28)";
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.8 + rand() * 2.2, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, true, true);
+    return { leafTex: t, leafBump: makeGrainBump(4805, 38) };
+  }, []);
+
+  const leafGeo = useMemo(() => {
+    // Curled dried ovate-lanceolate thyme leaf with rolled margins
+    const g = new THREE.SphereGeometry(0.15, 20, 16);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      let z = pos.getZ(i);
+      const ny = y / 0.15; // -1..1
+      const taper = 1 - 0.45 * Math.max(0, ny) - 0.25 * Math.pow(Math.max(0, -ny), 2);
+      x *= 0.58 * taper;
+      y *= 1.55;
+      // Cupped / curled margins characteristic of dried thyme leaves
+      z = z * 0.16 + 0.035 * (x * x) * 40 - 0.02 * (ny * ny);
+      pos.setXYZ(i, x, y, z);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+
+  const { mainStem, branchA, branchB } = useMemo(() => {
+    const main = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.18, -1.28, 0.04),
+      new THREE.Vector3(-0.08, -0.5, -0.04),
+      new THREE.Vector3(0.02, 0.25, 0.05),
+      new THREE.Vector3(0.14, 1.18, -0.02),
+    ]);
+    const bA = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.04, -0.25, -0.01),
+      new THREE.Vector3(-0.34, 0.22, 0.14),
+      new THREE.Vector3(-0.56, 0.72, 0.22),
+    ]);
+    const bB = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.04, 0.12, 0.04),
+      new THREE.Vector3(0.32, 0.56, -0.14),
+      new THREE.Vector3(0.52, 0.96, -0.22),
+    ]);
+    return { main, bA, bB, mainStem: new THREE.TubeGeometry(main, 36, 0.034, 10, false), branchA: new THREE.TubeGeometry(bA, 24, 0.024, 8, false), branchB: new THREE.TubeGeometry(bB, 24, 0.022, 8, false) };
+  }, []);
+
+  const leaves = useMemo(() => {
+    const out: { pos: [number, number, number]; rot: [number, number, number]; scale: number; tint: string }[] = [];
+    const rand = mulberry32(4811);
+    const colors = ["#55603c", "#626d47", "#6f7752", "#4b5535"];
+
+    const populate = (curve: THREE.CatmullRomCurve3, count: number, baseScale: number) => {
+      for (let i = 1; i <= count; i++) {
+        const u = i / (count + 1);
+        const pt = curve.getPointAt(u);
+        // Decussate opposite pairs (alternating 90deg twist at each node)
+        const angleBase = (i % 2) * (Math.PI / 2) + (rand() - 0.5) * 0.35;
+        const s = baseScale * (1 - u * 0.28);
+        for (const dir of [-1, 1]) {
+          const dx = Math.cos(angleBase) * 0.12 * dir;
+          const dz = Math.sin(angleBase) * 0.12 * dir;
+          out.push({
+            pos: [pt.x + dx, pt.y + 0.05, pt.z + dz],
+            rot: [0.45 * dir * Math.sin(angleBase), angleBase, -0.62 * dir * Math.cos(angleBase)],
+            scale: s,
+            tint: colors[Math.floor(rand() * colors.length)]!,
+          });
+        }
+      }
+    };
+
+    const mainC = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.18, -1.28, 0.04),
+      new THREE.Vector3(-0.08, -0.5, -0.04),
+      new THREE.Vector3(0.02, 0.25, 0.05),
+      new THREE.Vector3(0.14, 1.18, -0.02),
+    ]);
+    const bAC = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.04, -0.25, -0.01),
+      new THREE.Vector3(-0.34, 0.22, 0.14),
+      new THREE.Vector3(-0.56, 0.72, 0.22),
+    ]);
+    const bBC = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.04, 0.12, 0.04),
+      new THREE.Vector3(0.32, 0.56, -0.14),
+      new THREE.Vector3(0.52, 0.96, -0.22),
+    ]);
+
+    populate(mainC, 12, 1.0);
+    populate(bAC, 7, 0.85);
+    populate(bBC, 6, 0.8);
+    return out;
+  }, []);
+
+  return (
+    <Group rotation={[0.14, 0.38, -0.12]}>
+      <Mesh geometry={mainStem}><MeshStandardMaterial color="#594630" roughness={0.95} /></Mesh>
+      <Mesh geometry={branchA}><MeshStandardMaterial color="#614d36" roughness={0.95} /></Mesh>
+      <Mesh geometry={branchB}><MeshStandardMaterial color="#614d36" roughness={0.95} /></Mesh>
+      {leaves.map((l, idx) => (
+        <Mesh key={idx} geometry={leafGeo} position={l.pos} rotation={l.rot} scale={l.scale}>
+          <MeshStandardMaterial map={leafTex} bumpMap={leafBump} bumpScale={0.025} color={l.tint} roughness={0.94} metalness={0.01} />
+        </Mesh>
+      ))}
+    </Group>
+  );
+}
+
+function SingleFenugreek() {
+  const { tex, bump } = useMemo(() => {
+    const t = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(5101);
+      g.fillStyle = "#c98b32";
+      g.fillRect(0, 0, s, s);
+      for (let i = 0; i < 1400; i++) {
+        g.fillStyle = rand() > 0.5 ? "rgba(222,172,78,0.22)" : "rgba(138,84,22,0.2)";
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.8 + rand() * 2.2, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, true, true);
+    return { tex: t, bump: makeGrainBump(5104, 26) };
+  }, []);
+
+  const geo = useMemo(() => {
+    // Oblique rhomboid fenugreek seed with diagonal radicle groove
+    const g = new THREE.BoxGeometry(1.35, 1.05, 0.68, 28, 24, 16);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      let z = pos.getZ(i);
+      // Soften box into rounded organic rhomboid
+      const r = Math.hypot(x / 0.72, y / 0.58, z / 0.38);
+      const round = 1 / Math.max(0.85, Math.pow(r, 0.25));
+      x *= round;
+      y *= round;
+      z *= round;
+      // Rhomboid shear
+      x += y * 0.28;
+      // Characteristic diagonal furrow separating cotyledons & radicle
+      const diag = Math.abs(x * 0.65 - y * 0.75);
+      if (diag < 0.22) {
+        const groove = (1 - diag / 0.22) * 0.14;
+        z *= 1 - groove;
+      }
+      pos.setXYZ(i, x, y, z);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+
+  return (
+    <Mesh geometry={geo} rotation={[0.28, 0.42, 0.12]}>
+      <MeshStandardMaterial map={tex} bumpMap={bump} bumpScale={0.03} roughness={0.82} metalness={0.02} />
+    </Mesh>
+  );
+}
+
+function SingleCoriander() {
+  const { tex, bump } = useMemo(() => {
+    const t = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(6101);
+      g.fillStyle = "#b89056";
+      g.fillRect(0, 0, s, s);
+      for (let i = 0; i < 1400; i++) {
+        g.fillStyle = rand() > 0.5 ? "rgba(210,176,118,0.22)" : "rgba(122,88,42,0.22)";
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 0.8 + rand() * 2.2, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, true, true);
+    return { tex: t, bump: makeGrainBump(6105, 32) };
+  }, []);
+
+  const geo = useMemo(() => {
+    const g = new THREE.SphereGeometry(0.95, 56, 44);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      let z = pos.getZ(i);
+      const angle = Math.atan2(z, x);
+      const lat = Math.acos(Math.min(1, Math.max(-1, y / 0.95)));
+      // 10 crisp longitudinal ribs characteristic of coriander schizocarp
+      const rib = 1 + 0.055 * Math.sin(lat) * Math.cos(angle * 10);
+      x *= rib * 0.96;
+      z *= rib * 0.96;
+      y *= 1.06;
+      pos.setXYZ(i, x, y, z);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+
+  const crownGeo = useMemo(() => new THREE.ConeGeometry(0.12, 0.18, 10), []);
+
+  return (
+    <Group rotation={[0.25, 0.35, 0.1]}>
+      <Mesh geometry={geo}>
+        <MeshStandardMaterial map={tex} bumpMap={bump} bumpScale={0.04} roughness={0.88} metalness={0.01} />
+      </Mesh>
+      <Mesh geometry={crownGeo} position={[0, 1.02, 0]}>
+        <MeshStandardMaterial color="#8d6b3c" roughness={0.92} />
+      </Mesh>
+    </Group>
+  );
+}
+
+type BeanVariant = "red-kidney" | "white" | "light-speckled" | "mung";
+
+function createBeanGeometry(variant: BeanVariant) {
+  const g = new THREE.SphereGeometry(0.9, 56, 42);
+  const pos = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+
+    if (variant === "mung") {
+      // Small cylindrical-oval mung bean
+      x *= 1.05;
+      y *= 0.72;
+      z *= 0.72;
+    } else if (variant === "white") {
+      // Plump oval white navy/pea bean with subtle hilum flatten
+      x *= 1.18;
+      y *= 0.82;
+      z *= 0.68;
+      if (y > 0.35 && Math.abs(x) < 0.45) {
+        y -= 0.06 * (1 - Math.abs(x) / 0.45);
+      }
+    } else {
+      // Authentic kidney curvature (Red Kidney & Light Speckled)
+      x *= 1.48;
+      y *= 0.78;
+      z *= 0.64;
+      const nx = x / 1.48;
+      y -= 0.24 * (1 - nx * nx);
+      if (y > 0.15 && Math.abs(nx) < 0.42) {
+        y -= 0.09 * (1 - Math.abs(nx) / 0.42);
+      }
+    }
+    pos.setXYZ(i, x, y, z);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function SingleBean({ variant }: { variant: BeanVariant }) {
+  const { tex, bump, rough } = useMemo(() => {
+    const t = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(
+        variant === "red-kidney" ? 7101 : variant === "white" ? 7201 : variant === "light-speckled" ? 7301 : 7401,
+      );
+
+      if (variant === "red-kidney") {
+        // Rich deep burgundy-mahogany gradient with subtle organic depth
+        const grad = g.createLinearGradient(0, 0, 0, s);
+        grad.addColorStop(0, "#4c0f15");
+        grad.addColorStop(0.5, "#64161c");
+        grad.addColorStop(1, "#3f0b10");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, s, s);
+        for (let i = 0; i < 1200; i++) {
+          g.fillStyle = rand() > 0.45 ? "rgba(128,32,38,0.16)" : "rgba(38,6,10,0.2)";
+          g.beginPath();
+          g.arc(rand() * s, rand() * s, 0.8 + rand() * 2.6, 0, Math.PI * 2);
+          g.fill();
+        }
+      } else if (variant === "white") {
+        const grad = g.createLinearGradient(0, 0, 0, s);
+        grad.addColorStop(0, "#ded5bf");
+        grad.addColorStop(0.5, "#ebe4d2");
+        grad.addColorStop(1, "#d3c8ae");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, s, s);
+        for (let i = 0; i < 1100; i++) {
+          g.fillStyle = rand() > 0.5 ? "rgba(250,246,238,0.24)" : "rgba(196,184,160,0.2)";
+          g.beginPath();
+          g.arc(rand() * s, rand() * s, 0.8 + rand() * 2.6, 0, Math.PI * 2);
+          g.fill();
+        }
+      } else if (variant === "light-speckled") {
+        const grad = g.createLinearGradient(0, 0, 0, s);
+        grad.addColorStop(0, "#ceb496");
+        grad.addColorStop(0.5, "#dec7ab");
+        grad.addColorStop(1, "#c2a586");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, s, s);
+        for (let i = 0; i < 460; i++) {
+          g.fillStyle = rand() > 0.35 ? "rgba(142,40,46,0.68)" : "rgba(104,26,32,0.75)";
+          g.beginPath();
+          g.ellipse(rand() * s, rand() * s, 2 + rand() * 7, 1.4 + rand() * 4, rand() * Math.PI, 0, Math.PI * 2);
+          g.fill();
+        }
+      } else {
+        const grad = g.createLinearGradient(0, 0, 0, s);
+        grad.addColorStop(0, "#465424");
+        grad.addColorStop(0.5, "#596a31");
+        grad.addColorStop(1, "#3b471e");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, s, s);
+        for (let i = 0; i < 1200; i++) {
+          g.fillStyle = rand() > 0.5 ? "rgba(106,124,54,0.22)" : "rgba(42,52,20,0.24)";
+          g.beginPath();
+          g.arc(rand() * s, rand() * s, 0.8 + rand() * 2.4, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+
+      // Subtle natural hilum scar painted flush into the seed coat (top-center UV band)
+      const hx = s * 0.5;
+      const hy = s * 0.25;
+      g.fillStyle =
+        variant === "white"
+          ? "rgba(176,162,138,0.55)"
+          : variant === "mung"
+            ? "rgba(214,210,192,0.72)"
+            : "rgba(214,198,176,0.58)";
+      g.beginPath();
+      g.ellipse(hx, hy, variant === "mung" ? 26 : 18, 5, 0, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "rgba(45,28,18,0.35)";
+      g.lineWidth = 1.5;
+      g.stroke();
+    }, true, true);
+
+    const r = makeCanvasTexture((g, s) => {
+      const rand = mulberry32(7601);
+      g.fillStyle = variant === "red-kidney" ? "#7e7e7e" : variant === "mung" ? "#909090" : "#9c9c9c";
+      g.fillRect(0, 0, s, s);
+      for (let i = 0; i < 900; i++) {
+        const v = Math.round(120 + (rand() - 0.5) * 44);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.beginPath();
+        g.arc(rand() * s, rand() * s, 1 + rand() * 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }, false, true);
+
+    return { tex: t, bump: makeGrainBump(7500, 18), rough: r };
+  }, [variant]);
+
+  const geo = useMemo(() => createBeanGeometry(variant), [variant]);
+
+  return (
+    <Group rotation={[0.25, 0.35, -0.1]}>
+      <Mesh geometry={geo}>
+        <MeshStandardMaterial
+          map={tex}
+          bumpMap={bump}
+          bumpScale={0.018}
+          roughnessMap={rough}
+          roughness={variant === "red-kidney" ? 0.45 : variant === "mung" ? 0.55 : 0.6}
+          metalness={0.02}
+        />
+      </Mesh>
+    </Group>
+  );
+}
+
+function PulsesAssortment() {
+  return (
+    <Group>
+      <Group position={[-0.7, 0.15, 0.1]} scale={0.62}>
+        <SingleBean variant="red-kidney" />
+      </Group>
+      <Group position={[0.72, 0.22, -0.1]} scale={0.58} rotation={[0.4, -0.6, 0.2]}>
+        <SingleBean variant="white" />
+      </Group>
+      <Group position={[0.02, -0.58, 0.25]} scale={0.55} rotation={[-0.2, 0.5, 0.3]}>
+        <SingleBean variant="mung" />
+      </Group>
+    </Group>
+  );
+}
+
 function Specimen({ species }: { species: Species }) {
   switch (species) {
+    case "turmeric":
+      return <SingleTurmeric />;
     case "ginger":
       return <SingleGinger />;
+    case "korarima":
+      return <SingleKorarima />;
+    case "thyme":
+      return <SingleThyme />;
+    case "fenugreek":
+      return <SingleFenugreek />;
+    case "coriander":
+      return <SingleCoriander />;
     case "coffee-washed":
       return <SingleCoffeeBean natural={false} />;
     case "coffee-natural":
@@ -977,6 +1788,16 @@ function Specimen({ species }: { species: Species }) {
       return <SingleNigerSeed />;
     case "cumin":
       return <SingleBlackCumin />;
+    case "kidney-bean":
+      return <SingleBean variant="red-kidney" />;
+    case "white-bean":
+      return <SingleBean variant="white" />;
+    case "speckled-bean":
+      return <SingleBean variant="light-speckled" />;
+    case "mung-bean":
+      return <SingleBean variant="mung" />;
+    case "pulses-mix":
+      return <PulsesAssortment />;
     default:
       return <SingleSpicePod />;
   }
