@@ -7,7 +7,7 @@ import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { ClientOnly } from "@agent-native/toolkit/app/shared/ClientOnly";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { LinksFunction } from "react-router";
 
 import { Layout as AppLayout } from "@/components/layout/Layout";
@@ -84,45 +84,11 @@ function DbSyncSetup() {
   return null;
 }
 
-export function HydrateFallback() {
-  return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-obsidian px-6 text-ivory" role="status" aria-label="Loading">
-      <span className="font-sans text-sm font-extrabold tracking-[0.28em] text-ivory/90">YEKUNENI</span>
-      <div className="mt-5 h-px w-36 overflow-hidden bg-line">
-        <div className="h-full w-1/2 animate-[pulse_1.2s_ease-in-out_infinite] bg-copper" />
-      </div>
-    </div>
-  );
-}
-
-const PUBLIC_PREFIXES = [
-  "/about",
-  "/categories",
-  "/contact",
-  "/faq",
-  "/privacy",
-  "/process",
-  "/products",
-  "/quality",
-  "/terms",
-];
-
-function isPublicRoute(pathname: string): boolean {
-  return (
-    pathname === "/" ||
-    PUBLIC_PREFIXES.some(
-      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-    )
-  );
-}
-
 export default function Root() {
   const [queryClient] = useState(() => createAgentNativeQueryClient());
-  const location = useLocation();
-  const isPublicPath = isPublicRoute(location.pathname);
   return (
     <AppToolkitProvider>
-      <AppProviders queryClient={queryClient} isPublicPath={isPublicPath}>
+      <AppProviders queryClient={queryClient} isPublicPath={true}>
         <ClientOnly>
           <DbSyncSetup />
         </ClientOnly>
