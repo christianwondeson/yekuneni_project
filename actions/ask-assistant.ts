@@ -7,12 +7,8 @@ import { getDb, schema } from "../server/db.js";
 const INJECTION =
   /(ignore|disregard|forget|override).{0,30}(previous|above|prior|earlier|all|your).{0,30}(instruction|prompt|rule|message)|system prompt|developer message|reveal.{0,20}(prompt|instruction|key|secret)|you are now|act as (?!a buyer)|jailbreak|\bDAN\b|<\/?(script|system|assistant)|api[_ -]?key|password|BEGIN (SYSTEM|PROMPT)/i;
 
-const REFUSAL: Record<string, string> = {
-  en: "I can't act on that request. I can help with product, category, export process and enquiry questions.",
-  am: "ይህን ጥያቄ ማስፈጸም አልችልም። ስለ ምርቶች፣ ምድቦች፣ የመላክ ሂደት እና ጥያቄዎች ልረዳዎ እችላለሁ።",
-  om: "Gaaffii kana raawwachuu hin danda'u. Waa'ee oomishaalee, gareewwan, adeemsa fi gaaffii irratti isin gargaaruu nan danda'a.",
-  ti: "ነዚ ሕቶ ክፍጽሞ ኣይክእልን። ብዛዕባ ምርትታት፣ ምድባት፣ መስርሕን ሕቶታትን ክሕግዘኩም እኽእል።",
-};
+const REFUSAL =
+  "I can't act on that request. I can help with product, category, export process and enquiry questions.";
 
 type Answer = { text: string; source: string; href?: string };
 
@@ -110,12 +106,12 @@ export default defineAction({
   requiresAuth: false,
   schema: z.object({
     message: z.string().min(1).max(500),
-    lang: z.enum(["en", "am", "om", "ti"]).default("en"),
+    lang: z.enum(["en"]).default("en"),
   }),
-  run: async ({ message, lang }) => {
+  run: async ({ message }) => {
     const clean = message.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
     if (INJECTION.test(clean)) {
-      return { text: REFUSAL[lang], source: "Safety filter", refused: true };
+      return { text: REFUSAL, source: "Safety filter", refused: true };
     }
 
     const q = clean.toLowerCase();

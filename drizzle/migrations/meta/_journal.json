@@ -99,6 +99,13 @@
       "when": 1798000000000,
       "tag": "0013_product_images_and_consistency",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798100000000,
+      "tag": "0014_admin_pricing_and_revenue",
+      "breakpoints": true
     }
   ]
 }

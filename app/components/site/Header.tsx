@@ -2,32 +2,10 @@ import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 
-import { useT, LANGS } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { NAV } from "@/lib/site";
 import { useSiteTheme, type SiteTheme } from "@/lib/theme";
 import { Wordmark } from "./Wordmark";
-
-export function LangSwitch() {
-  const { lang, setLang, t } = useT();
-  return (
-    <div role="group" aria-label={t("common.lang")} className="flex items-center rounded-md border border-line p-0.5">
-      {LANGS.map((l) => (
-        <button
-          key={l.code}
-          type="button"
-          onClick={() => setLang(l.code)}
-          aria-pressed={lang === l.code}
-          title={l.label}
-          className={`min-h-8 min-w-9 rounded px-2 text-xs font-semibold transition-colors duration-200 ${
-            lang === l.code ? "bg-copper text-obsidian" : "text-sage hover:text-ivory"
-          }`}
-        >
-          {l.short}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export function ThemeToggle({ theme, onToggle, className = "" }: { theme: SiteTheme; onToggle: () => void; className?: string }) {
   const next = theme === "dark" ? "light" : "dark";
@@ -96,7 +74,6 @@ export function Header() {
           )}
         </nav>
         <div className="flex items-center gap-2.5">
-          <div className="hidden md:block"><LangSwitch /></div>
           <ThemeToggle theme={theme} onToggle={toggleTheme} className="hidden md:grid" />
           <Link to="/contact" className="inline-flex min-h-9 items-center rounded-md bg-copper px-3.5 text-xs font-bold text-obsidian transition-all duration-200 hover:bg-ivory sm:px-4 sm:text-[13px]">
             {t("nav.contact")}
@@ -122,7 +99,6 @@ export function Header() {
               ))}
             </div>
             <div className="mt-6 flex items-center gap-3">
-              <LangSwitch />
               <ThemeToggle theme={theme} onToggle={toggleTheme} />
             </div>
             <Link to="/contact" className="mt-6 rounded-md bg-copper px-5 py-4 text-center font-bold text-obsidian">{t("cta.quote")}</Link>

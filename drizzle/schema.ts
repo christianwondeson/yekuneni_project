@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, integer, pgTable, text } from "drizzle-orm/pg-core";
+import { boolean, doublePrecision, integer, pgTable, text } from "drizzle-orm/pg-core";
 
 export const categories = pgTable("categories", {
   id: text("id").primaryKey(),
@@ -26,6 +26,42 @@ export const products = pgTable("products", {
   isPublished: boolean("is_published").notNull().default(true),
   isFeatured: boolean("is_featured").notNull().default(false),
   sortOrder: integer("sort_order").notNull().default(0),
+  priceUsd: doublePrecision("price_usd"),
+  priceUnit: text("price_unit").notNull().default("per MT"),
+  incoterm: text("incoterm").notNull().default("FOB Djibouti"),
+  moq: text("moq"),
+  showPrice: boolean("show_price").notNull().default(false),
+  stockStatus: text("stock_status").notNull().default("Available"),
+  updatedAt: text("updated_at").notNull().default(sql`now()`),
+});
+
+export const exportOrders = pgTable("export_orders", {
+  id: text("id").primaryKey(),
+  reference: text("reference").notNull().unique(),
+  buyerName: text("buyer_name").notNull(),
+  buyerCountry: text("buyer_country").notNull(),
+  productId: text("product_id").notNull(),
+  productName: text("product_name").notNull(),
+  categoryName: text("category_name").notNull(),
+  quantityMt: doublePrecision("quantity_mt").notNull(),
+  unitPriceUsd: doublePrecision("unit_price_usd").notNull(),
+  totalRevenueUsd: doublePrecision("total_revenue_usd").notNull(),
+  incoterm: text("incoterm").notNull().default("FOB Djibouti"),
+  status: text("status").notNull().default("confirmed"),
+  notes: text("notes"),
+  recordedAt: text("recorded_at").notNull().default(sql`now()`),
+});
+
+export const priceAuditLogs = pgTable("price_audit_logs", {
+  id: text("id").primaryKey(),
+  productId: text("product_id").notNull(),
+  productName: text("product_name").notNull(),
+  previousPriceUsd: doublePrecision("previous_price_usd"),
+  newPriceUsd: doublePrecision("new_price_usd"),
+  changeType: text("change_type").notNull(),
+  actorEmail: text("actor_email").notNull(),
+  note: text("note"),
+  createdAt: text("created_at").notNull().default(sql`now()`),
 });
 
 export const productSpecs = pgTable("product_specs", {

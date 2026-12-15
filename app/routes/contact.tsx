@@ -133,9 +133,11 @@ export default function Contact() {
           <aside className="lg:col-span-4">
             <Eyebrow>{t("nav.contact")}</Eyebrow>
             <dl className="divide-y divide-line border-y border-line">
-              {([[t("contact.office"), CONTACT.address], [t("contact.tel"), CONTACT.phone], [t("contact.emailLabel"), CONTACT.email], [t("contact.whatsapp"), CONTACT.whatsapp], [t("contact.hours"), CONTACT.hours]] as const).map(([l, v]) => (
-                <div key={l} className="py-3"><dt className="meta">{l}</dt><dd className={v ? "mt-1 text-sm" : "mt-1 text-sm text-sage"}>{v || `[${pending}]`}</dd></div>
-              ))}
+              <div className="py-3"><dt className="meta">{t("contact.office")}</dt><dd className="mt-1 text-sm">{CONTACT.address}</dd></div>
+              <div className="py-3"><dt className="meta">{t("contact.tel")}</dt><dd className="mt-1 text-sm"><a href="tel:+251911259775" className="transition-colors hover:text-copper">{CONTACT.phone}</a></dd></div>
+              <div className="py-3"><dt className="meta">{t("contact.whatsapp")}</dt><dd className="mt-1 text-sm"><a href={CONTACT.whatsappUrl} target="_blank" rel="noreferrer" className="font-semibold text-copper transition-colors hover:underline">{CONTACT.whatsapp} ↗</a></dd></div>
+              <div className="py-3"><dt className="meta">{t("contact.emailLabel")}</dt><dd className="mt-1 text-sm"><a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-copper">{CONTACT.email}</a></dd></div>
+              <div className="py-3"><dt className="meta">{t("contact.hours")}</dt><dd className="mt-1 text-sm">{CONTACT.hours || `[${pending}]`}</dd></div>
             </dl>
           </aside>
           <div className="lg:col-span-8">

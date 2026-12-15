@@ -5,6 +5,7 @@ export const CONTACT = {
   email: "Yekuneniplc@gmail.com",
   phone: "+251 911 259 775",
   whatsapp: "+251 929 131 225",
+  whatsappUrl: "https://wa.me/251929131225",
   address: "Kolfe Keranio Sub-city, Woreda 02, Addis Ababa, Ethiopia",
   hours: "Monday – Saturday, working hours",
 };

@@ -20,9 +20,17 @@ export default function ProductDetail() {
   if (isLoading) return <div className="pt-20"><PageLoader label={t("common.loading")} /></div>;
   if (isError || !p) return <div className="wrap pb-20 pt-44"><StateBox title="Product not found" /></div>;
   const prod: any = trProd(p as any);
+  const priceLabel =
+    prod.showPrice && typeof prod.priceUsd === "number" && prod.priceUsd > 0
+      ? `$${Number(prod.priceUsd).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${prod.priceUnit || "per MT"}`
+      : t("prod.priceOnRequest");
   const fields: [string, string | null][] = [
+    [t("prod.price"), priceLabel],
+    [t("prod.incoterm"), prod.incoterm || null],
+    [t("prod.moq"), prod.moq || null],
+    [t("prod.status"), prod.stockStatus || "Available"],
     [t("prod.ref"), prod.reference], [t("prod.cat"), prod.categoryName], [t("prod.type"), prod.productType],
-    [t("prod.origin"), prod.origin], [t("prod.maker"), prod.manufacturer], [t("prod.pack"), prod.packaging],
+    [t("prod.origin"), prod.origin], [t("prod.pack"), prod.packaging],
   ];
 
   return (

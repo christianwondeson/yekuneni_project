@@ -31,6 +31,12 @@ export default defineAction({
         imageUrl: p.imageUrl,
         isPlaceholder: p.isPlaceholder,
         isFeatured: p.isFeatured,
+        priceUsd: p.priceUsd,
+        priceUnit: p.priceUnit,
+        incoterm: p.incoterm,
+        moq: p.moq,
+        showPrice: p.showPrice,
+        stockStatus: p.stockStatus,
         categoryName: c.name,
         categorySlug: c.slug,
       })

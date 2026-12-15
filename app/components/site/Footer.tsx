@@ -31,13 +31,15 @@ export function Footer() {
         <div className="md:col-span-5">
           <p className="meta mb-3 !text-copper">{t("nav.contact")}</p>
           <dl className="space-y-1.5 text-xs text-ivory/85 md:text-sm">
-            <div><dt className="meta">{t("footer.email")}</dt><dd>{CONTACT.email || TBC}</dd></div>
-            <div><dt className="meta">{t("footer.phone")}</dt><dd>{CONTACT.phone || TBC}</dd></div>
-            {CONTACT.whatsapp ? <div><dt className="meta">{t("contact.whatsapp")}</dt><dd>{CONTACT.whatsapp}</dd></div> : null}
+            <div><dt className="meta">{t("footer.email")}</dt><dd><a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-copper">{CONTACT.email}</a></dd></div>
+            <div><dt className="meta">{t("footer.phone")}</dt><dd><a href="tel:+251911259775" className="transition-colors hover:text-copper">{CONTACT.phone}</a></dd></div>
+            <div><dt className="meta">{t("contact.whatsapp")}</dt><dd><a href={CONTACT.whatsappUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-copper">{CONTACT.whatsapp}</a></dd></div>
             <div><dt className="meta">{t("footer.office")}</dt><dd>{CONTACT.address || TBC}</dd></div>
           </dl>
-          <div className="meta mt-6 flex gap-5">
-            <span>LinkedIn</span><span>Telegram</span><span>Facebook</span>
+          <div className="meta mt-5 flex gap-4">
+            <a href={CONTACT.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded border border-copper/60 px-3 py-1.5 !text-copper transition-colors hover:bg-copper hover:!text-obsidian">
+              WhatsApp ↗
+            </a>
           </div>
         </div>
       </div>
@@ -48,6 +50,8 @@ export function Footer() {
             <Link to="/privacy" className="transition-colors hover:text-copper">{t("footer.privacy")}</Link>
             <span aria-hidden>·</span>
             <Link to="/terms" className="transition-colors hover:text-copper">{t("footer.terms")}</Link>
+            <span aria-hidden>·</span>
+            <Link to="/admin" className="transition-colors hover:text-copper">Admin</Link>
           </div>
         </div>
       </div>
