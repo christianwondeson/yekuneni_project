@@ -26,7 +26,7 @@ export default function Products() {
   const activeCat = (cats ?? []).find((c: any) => c.slug === category);
   const setCat = (slug: string) => { const n = new URLSearchParams(sp); slug ? n.set("category", slug) : n.delete("category"); setSp(n, { replace: true }); };
   const clear = () => { setText(""); setQ(""); setSort("default"); setSp({}, { replace: true }); };
-  const field = "min-h-11 rounded-md border border-line bg-surface px-3 text-sm outline-none transition-colors focus:border-copper";
+  const field = "min-h-9 rounded-md border border-line bg-surface px-3 text-xs outline-none transition-colors focus:border-copper sm:text-sm";
 
   return (
     <>
@@ -52,14 +52,14 @@ export default function Products() {
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3 border-y border-line py-4" role="search">
           <label className="sr-only" htmlFor="q">{t("common.search")}</label>
-          <input id="q" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("common.search")} className={`${field} min-w-[240px] flex-1`} />
+          <input id="q" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("common.search")} className={`${field} min-w-[180px] flex-1`} />
           <label className="sr-only" htmlFor="cat">{t("common.allCats")}</label>
           <select id="cat" value={category} onChange={(e) => setCat(e.target.value)} className={field}>
             <option value="">{t("common.allCats")}</option>
             {(cats ?? []).map((c: any) => <option key={c.id} value={c.slug}>{trCat(c).name}</option>)}
           </select>
-          <label className="flex items-center gap-2 text-sm text-sage"><input type="checkbox" checked={sort === "name"} onChange={(e) => setSort(e.target.checked ? "name" : "default")} className="size-4 accent-[hsl(29_47%_54%)]" />{t("common.sort")}</label>
-          <button type="button" onClick={clear} className="min-h-11 px-3 text-sm font-semibold text-copper hover:underline">{t("common.clear")}</button>
+          <label className="flex items-center gap-2 text-xs text-sage sm:text-sm"><input type="checkbox" checked={sort === "name"} onChange={(e) => setSort(e.target.checked ? "name" : "default")} className="size-4 accent-[hsl(29_47%_54%)]" />{t("common.sort")}</label>
+          <button type="button" onClick={clear} className="min-h-9 px-2.5 text-xs font-semibold text-copper hover:underline sm:text-sm">{t("common.clear")}</button>
         </div>
       </Section>
       <Section className="!pt-4" tone="base">
@@ -71,11 +71,9 @@ export default function Products() {
           ) : !data?.length ? (
             <StateBox title={t("common.noResults")} action={t("common.clear")} onAction={clear} />
           ) : (
-            <div className="grid gap-6 md:grid-cols-12">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {data.map((p: any, i: number) => (
-                <div key={p.id} className={i % 5 === 0 ? "md:col-span-6" : "md:col-span-3"}>
-                  <ProductCard p={p} index={i} ratio={i % 5 === 0 ? "aspect-[4/3]" : "aspect-[4/5]"} />
-                </div>
+                <ProductCard key={p.id} p={p} index={i} ratio="aspect-[4/3]" />
               ))}
             </div>
           )}
@@ -84,7 +82,7 @@ export default function Products() {
           <h2 className="font-display text-2xl md:col-span-5 md:text-3xl">{t("catalog.need")}</h2>
           <p className="text-sm text-ivory/75 md:col-span-4 md:text-base">{t("catalog.needSub")}</p>
           <div className="md:col-span-3 md:flex md:justify-end">
-            <Link to="/contact" className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-md bg-copper px-5 py-2.5 text-center text-sm font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
+            <Link to="/contact" className="inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-md bg-copper px-4 py-2 text-center text-xs font-bold text-obsidian transition-colors hover:bg-ivory sm:min-h-10 sm:px-5 sm:text-sm">{t("cta.requestInfo")}</Link>
           </div>
         </div>
       </Section>

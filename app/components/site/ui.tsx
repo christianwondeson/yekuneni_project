@@ -3,6 +3,15 @@ import { useState } from "react";
 
 import { useT } from "@/lib/i18n";
 import { Photo } from "./Photo";
+import { YekuneniMark } from "./Wordmark";
+
+export function LogoWatermark({ className = "" }: { className?: string }) {
+  return (
+    <div className={`pointer-events-none select-none opacity-[0.045] [.site-light_&]:opacity-[0.055] ${className}`} aria-hidden="true">
+      <YekuneniMark className="h-full w-full" />
+    </div>
+  );
+}
 
 export function Section({ children, className = "", tone = "base", id }: { children: React.ReactNode; className?: string; tone?: "base" | "forest"; id?: string }) {
   return (
@@ -13,7 +22,7 @@ export function Section({ children, className = "", tone = "base", id }: { child
 }
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="eyebrow mb-3.5 flex items-center gap-2.5"><span className="h-px w-6 bg-copper" />{children}</p>;
+  return <p className="eyebrow mb-3">{children}</p>;
 }
 
 export function PageHero({ eyebrow, title, sub, crumbs, seed = 0, image }: { eyebrow: string; title: string; sub: string; crumbs?: { label: string; to?: string }[]; seed?: number; image?: string | null }) {
@@ -45,11 +54,11 @@ export function CtaBand({ title, sub, cta, to = "/contact", seed = 2, image = "/
     <section className="relative isolate overflow-hidden border-y border-line bg-forest py-14 md:py-20">
       <Photo seed={seed} src={image} className="absolute inset-0 -z-10 opacity-35" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-obsidian/80 to-forest/60" />
+      <LogoWatermark className="absolute -right-10 top-1/2 -z-10 size-64 -translate-y-1/2 animate-[floatSlow_11s_ease-in-out_infinite] md:size-88" />
       <div className="wrap reveal">
-        <div className="mb-5 h-px w-12 bg-copper" />
         <h2 className="max-w-2xl text-[clamp(1.5rem,3.4vw,2.35rem)] font-extrabold leading-tight">{title}</h2>
         {sub ? <p className="mt-3.5 max-w-xl text-sm text-ivory/80 md:text-base">{sub}</p> : null}
-        <Link to={to} className="mt-7 inline-flex min-h-10 items-center gap-2.5 rounded-md bg-copper px-5 py-2.5 text-sm font-bold text-obsidian transition-colors duration-200 hover:bg-ivory">
+        <Link to={to} className="mt-6 inline-flex min-h-9 items-center gap-2 rounded-md bg-copper px-4 py-2 text-xs font-bold text-obsidian transition-colors duration-200 hover:bg-ivory sm:mt-7 sm:min-h-10 sm:px-5 sm:py-2.5 sm:text-sm">
           {cta} <span aria-hidden>→</span>
         </Link>
       </div>
@@ -72,7 +81,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 aria-controls={`faq-${i}`}
                 id={`faq-btn-${i}`}
                 onClick={() => setOpen(on ? null : i)}
-                className={`flex min-h-12 w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold transition-colors duration-200 md:text-lg ${on ? "text-copper" : "hover:text-copper"}`}
+                className={`flex min-h-10 w-full items-center justify-between gap-4 py-3 text-left text-sm font-semibold transition-colors duration-200 sm:text-base md:text-lg ${on ? "text-copper" : "hover:text-copper"}`}
               >
                 {it.q}
                 <span aria-hidden className={`relative size-4 shrink-0`}>

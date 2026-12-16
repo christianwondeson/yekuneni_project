@@ -1934,13 +1934,13 @@ export function ProductScene3D({ name }: { name: string }) {
           </ViewerBoundary>
         ) : null}
       </div>
-      <div className="mt-3 grid grid-cols-6 gap-2">
-        <button type="button" aria-label="Zoom out" onClick={() => zoom(-0.15)} className="min-h-11 rounded-md border border-line text-lg hover:border-copper">−</button>
-        <button type="button" aria-label="Zoom in" onClick={() => zoom(0.15)} className="min-h-11 rounded-md border border-line text-lg hover:border-copper">+</button>
-        <button type="button" onClick={() => goTo(-0.12, 0)} className="meta min-h-11 rounded-md border border-line hover:border-copper">{t("view.front")}</button>
-        <button type="button" onClick={() => goTo(-0.12, Math.PI / 2)} className="meta min-h-11 rounded-md border border-line hover:border-copper">{t("view.side")}</button>
-        <button type="button" onClick={() => goTo(1.2, ctl.current.y)} className="meta min-h-11 rounded-md border border-line hover:border-copper">Top</button>
-        <button type="button" onClick={() => setAutoMode(!auto)} aria-pressed={auto} className={`meta min-h-11 rounded-md border ${auto ? "border-copper text-copper" : "border-line"}`}>Auto</button>
+      <div className="mt-2.5 grid grid-cols-6 gap-1.5 sm:gap-2">
+        <button type="button" aria-label="Zoom out" onClick={() => zoom(-0.15)} className="min-h-8 rounded-md border border-line text-sm hover:border-copper sm:min-h-9 sm:text-base">−</button>
+        <button type="button" aria-label="Zoom in" onClick={() => zoom(0.15)} className="min-h-8 rounded-md border border-line text-sm hover:border-copper sm:min-h-9 sm:text-base">+</button>
+        <button type="button" onClick={() => goTo(-0.12, 0)} className="meta min-h-8 rounded-md border border-line !text-[10px] hover:border-copper sm:min-h-9 sm:!text-[11px]">{t("view.front")}</button>
+        <button type="button" onClick={() => goTo(-0.12, Math.PI / 2)} className="meta min-h-8 rounded-md border border-line !text-[10px] hover:border-copper sm:min-h-9 sm:!text-[11px]">{t("view.side")}</button>
+        <button type="button" onClick={() => goTo(1.2, ctl.current.y)} className="meta min-h-8 rounded-md border border-line !text-[10px] hover:border-copper sm:min-h-9 sm:!text-[11px]">Top</button>
+        <button type="button" onClick={() => setAutoMode(!auto)} aria-pressed={auto} className={`meta min-h-8 rounded-md border !text-[10px] sm:min-h-9 sm:!text-[11px] ${auto ? "border-copper text-copper" : "border-line"}`}>Auto</button>
       </div>
       <p className="meta mt-3 normal-case tracking-normal">{t("view.drag")}. {t("view.note")}</p>
     </div>

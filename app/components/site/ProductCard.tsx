@@ -14,7 +14,11 @@ export function ProductCard({ p, index = 0, ratio = "aspect-[4/5]" }: { p: Produ
   const item = trProd(p);
   const hasPublicPrice = Boolean(item.showPrice && typeof item.priceUsd === "number" && item.priceUsd > 0);
   return (
-    <Link to={`/products/${item.slug}`} className="pcard group block rounded-lg border border-line bg-surface/60 p-3">
+    <Link
+      to={`/products/${item.slug}`}
+      style={{ "--stagger": `${(index % 6) * 65}ms` } as React.CSSProperties}
+      className="pcard reveal group block rounded-lg border border-line bg-surface/60 p-3"
+    >
       <div className="mask-reveal overflow-hidden rounded-md">
         <Photo src={item.imageUrl} seed={index} alt={item.name} className={ratio} imgClassName="" label={item.isPlaceholder ? "Replace photo" : undefined} />
       </div>

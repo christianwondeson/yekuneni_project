@@ -60,9 +60,9 @@ export function Header() {
                 <button type="button" className="py-1.5 text-[13px] font-medium text-ivory/80 transition-colors hover:text-ivory group-focus-within:text-ivory" aria-haspopup="true">
                   {t(n.key)} <span aria-hidden className="text-copper">▾</span>
                 </button>
-                <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 translate-y-2 rounded-lg border border-line bg-surface p-2 opacity-0 shadow-2xl transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="invisible absolute left-1/2 top-full w-52 -translate-x-1/2 translate-y-2 rounded-lg border border-line bg-surface p-1.5 opacity-0 shadow-2xl transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   {(cats ?? []).map((c: any) => (
-                    <Link key={c.id} to={`/categories/${c.slug}`} className="meta block rounded px-3 py-2.5 !text-ivory transition-colors hover:bg-forest">
+                    <Link key={c.id} to={`/categories/${c.slug}`} className="meta block rounded px-2.5 py-2 !text-[10.5px] !text-ivory transition-colors hover:bg-forest">
                       {trCat(c).name}
                     </Link>
                   ))}
@@ -75,7 +75,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2.5">
           <ThemeToggle theme={theme} onToggle={toggleTheme} className="hidden md:grid" />
-          <Link to="/contact" className="inline-flex min-h-9 items-center rounded-md bg-copper px-3.5 text-xs font-bold text-obsidian transition-all duration-200 hover:bg-ivory sm:px-4 sm:text-[13px]">
+          <Link to="/contact" className="inline-flex min-h-8 items-center rounded-md bg-copper px-3 text-xs font-bold text-obsidian transition-all duration-200 hover:bg-ivory sm:min-h-9 sm:px-4 sm:text-[13px]">
             {t("nav.contact")}
           </Link>
           <button type="button" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)} className="grid size-9 place-items-center rounded-md border border-line lg:hidden">
@@ -89,19 +89,19 @@ export function Header() {
       </div>
       <div className={`grid overflow-hidden transition-all duration-500 lg:hidden ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
         <div className="min-h-0 overflow-y-auto">
-          <nav aria-label="Mobile" className="wrap flex max-h-[80vh] flex-col py-6">
+          <nav aria-label="Mobile" className="wrap flex max-h-[80vh] flex-col py-4">
             {NAV.filter((n) => !("dropdown" in n)).map((n) => (
-              <Link key={n.key} to={n.to} className="border-b border-line py-3 text-lg font-semibold">{t(n.key)}</Link>
+              <Link key={n.key} to={n.to} className="border-b border-line py-2.5 text-base font-semibold">{t(n.key)}</Link>
             ))}
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {(cats ?? []).map((c: any) => (
-                <Link key={c.id} to={`/categories/${c.slug}`} className="meta rounded border border-line px-3 py-2.5">{trCat(c).name}</Link>
+                <Link key={c.id} to={`/categories/${c.slug}`} className="meta rounded border border-line px-2.5 py-1.5 !text-[10.5px]">{trCat(c).name}</Link>
               ))}
             </div>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3">
               <ThemeToggle theme={theme} onToggle={toggleTheme} />
             </div>
-            <Link to="/contact" className="mt-6 rounded-md bg-copper px-5 py-4 text-center font-bold text-obsidian">{t("cta.quote")}</Link>
+            <Link to="/contact" className="mt-4 inline-flex min-h-9 items-center justify-center rounded-md bg-copper px-4 py-2 text-center text-xs font-bold text-obsidian">{t("cta.quote")}</Link>
           </nav>
         </div>
       </div>

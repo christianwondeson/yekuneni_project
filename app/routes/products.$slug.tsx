@@ -60,7 +60,7 @@ export default function ProductDetail() {
             <div className="mt-6">
               <h2 className="text-lg font-bold">{t("prod.interested")}</h2>
               <p className="mt-1.5 text-sm text-ivory/75">{t("prod.interestedSub")}</p>
-              <Link to={`/contact?product=${encodeURIComponent(prod.name)}&category=${encodeURIComponent(prod.categoryName)}`} className="mt-4 inline-flex min-h-10 items-center justify-center rounded-md bg-copper px-5 py-2.5 text-sm font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.requestInfo")}</Link>
+              <Link to={`/contact?product=${encodeURIComponent(prod.name)}&category=${encodeURIComponent(prod.categoryName)}`} className="mt-4 inline-flex min-h-9 items-center justify-center rounded-md bg-copper px-4 py-2 text-xs font-bold text-obsidian transition-colors hover:bg-ivory sm:min-h-10 sm:px-5 sm:py-2.5 sm:text-sm">{t("cta.requestInfo")}</Link>
             </div>
           </div>
         </div>

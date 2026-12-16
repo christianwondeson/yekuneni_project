@@ -32,13 +32,68 @@ export default function Home() {
   const { t, trCat } = useT();
   const { data: cats } = useActionQuery("list-categories", {});
   const { data: featured } = useActionQuery("list-products", { featured: true });
-  const sizes = ["md:col-span-7 aspect-[16/10]", "md:col-span-5 aspect-[4/5] md:mt-24", "md:col-span-5 aspect-[4/5]", "md:col-span-7 aspect-[16/10] md:mt-16"];
+  const sizes = ["md:col-span-7 aspect-[16/10]", "md:col-span-5 aspect-[4/3] md:mt-10", "md:col-span-5 aspect-[4/3]", "md:col-span-7 aspect-[16/10] md:mt-8"];
   const caps = [
-    ["01", t("cap.1")],
-    ["02", t("cap.2")],
-    ["03", t("cap.3")],
-    ["04", t("cap.4")],
-    ["05", t("cap.5")],
+    {
+      n: "01",
+      title: t("cap.1"),
+      desc: "Direct lot sourcing across Ethiopia's spice, coffee, and pulse regions.",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+      ),
+    },
+    {
+      n: "02",
+      title: t("cap.2"),
+      desc: "Direct coordination with vetted local farmers, cooperatives, and mills.",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
+    },
+    {
+      n: "03",
+      title: t("cap.3"),
+      desc: "Cleaning, grading, moisture checks, and export packaging to spec.",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+      ),
+    },
+    {
+      n: "04",
+      title: t("cap.4"),
+      desc: "Phytosanitary, origin, quality certificates, and customs paperwork.",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 2v6h6" />
+          <path d="M8 13h8M8 17h5" />
+        </svg>
+      ),
+    },
+    {
+      n: "05",
+      title: t("cap.5"),
+      desc: "Container stuffing, Djibouti port transit, and FOB/CIF dispatch.",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M2 20s2.5-1 5-1 3.5 1 5 1 2.5-1 5-1 5 1 5 1" />
+          <path d="M4 17l-1.5-5h19L20 17" />
+          <path d="M6 12V7h12v5" />
+          <path d="M10 7V4h4v3" />
+        </svg>
+      ),
+    },
   ];
   const why = [
     [t("why.1t"), t("why.1d")],
@@ -57,9 +112,9 @@ export default function Home() {
             <span className="hero-in block" style={{ "--d": "900ms" } as any}>{t("hero.title")}</span>
           </h1>
           <p className="hero-in mt-5 max-w-xl text-base text-ivory/85 md:text-lg" style={{ "--d": "1300ms" } as any}>{t("hero.sub")}</p>
-          <div className="hero-in mt-7 flex flex-wrap gap-3" style={{ "--d": "1600ms" } as any}>
-            <Link to="/products" className="inline-flex min-h-10 items-center rounded-md bg-copper px-5 py-2.5 text-sm font-bold text-obsidian transition-colors hover:bg-ivory">{t("cta.explore")}</Link>
-            <Link to="/process" className="inline-flex min-h-10 items-center rounded-md border border-ivory/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-copper hover:text-copper">{t("cta.approach")}</Link>
+          <div className="hero-in mt-6 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3" style={{ "--d": "1600ms" } as any}>
+            <Link to="/products" className="inline-flex min-h-9 items-center rounded-md bg-copper px-4 py-2 text-xs font-bold text-obsidian transition-colors hover:bg-ivory sm:min-h-10 sm:px-5 sm:py-2.5 sm:text-sm">{t("cta.explore")}</Link>
+            <Link to="/process" className="inline-flex min-h-9 items-center rounded-md border border-ivory/30 px-4 py-2 text-xs font-semibold transition-colors hover:border-copper hover:text-copper sm:min-h-10 sm:px-5 sm:py-2.5 sm:text-sm">{t("cta.approach")}</Link>
           </div>
         </div>
       </section>
@@ -104,7 +159,7 @@ export default function Home() {
             );
           })}
         </div>
-        <Link to="/products" className="mt-9 inline-flex min-h-10 items-center rounded-md border border-copper px-5 py-2 text-sm font-semibold text-copper transition-colors hover:bg-copper hover:text-obsidian">{t("cta.viewAll")} →</Link>
+        <Link to="/products" className="mt-8 inline-flex min-h-9 items-center rounded-md border border-copper px-4 py-2 text-xs font-semibold text-copper transition-colors hover:bg-copper hover:text-obsidian sm:min-h-10 sm:px-5 sm:text-sm">{t("cta.viewAll")} →</Link>
       </Section>
 
       <Section>
@@ -112,25 +167,39 @@ export default function Home() {
           <Eyebrow>{t("feat.eyebrow")}</Eyebrow>
           <h2 className="text-[clamp(1.5rem,3.2vw,2.35rem)] font-extrabold leading-tight">{t("feat.title")}</h2>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {(featured ?? []).slice(0, 6).map((p: any, i: number) => (
-            <div key={p.id} className={i % 3 === 1 ? "md:mt-16" : i % 3 === 2 ? "md:mt-8" : ""}>
-              <ProductCard p={p} index={i} ratio={i % 3 === 1 ? "aspect-[4/5]" : "aspect-[4/5]"} />
-            </div>
+            <ProductCard key={p.id} p={p} index={i} ratio="aspect-[4/3]" />
           ))}
         </div>
       </Section>
 
       <Section tone="forest">
-        <h2 className="reveal max-w-3xl text-[clamp(1.9rem,3.8vw,3rem)] font-extrabold leading-tight">{t("cap.title")}</h2>
-        <p className="meta mt-4">{t("cap.sub")}</p>
-        <div className="relative mt-16 grid gap-10 md:grid-cols-5">
-          <div className="line-reveal-x absolute left-0 right-0 top-[7px] hidden h-px bg-copper/60 md:block" />
-          {caps.map(([n, label]) => (
-            <div key={n} className="stage relative">
-              <span className="relative block size-[15px] rounded-full border-2 border-copper bg-forest" />
-              <p className="meta mt-5 !text-copper">{n}</p>
-              <p className="mt-2 text-lg font-semibold">{label}</p>
+        <div className="reveal max-w-2xl">
+          <Eyebrow>How we work</Eyebrow>
+          <h2 className="text-[clamp(1.5rem,3.2vw,2.35rem)] font-extrabold leading-tight">{t("cap.title")}</h2>
+          <p className="mt-3 text-sm text-ivory/75 md:text-base">
+            From verified Ethiopian farm lots to export-ready container dispatch in five coordinated stages.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {caps.map((c, idx) => (
+            <div
+              key={c.n}
+              style={{ "--stagger": `${idx * 65}ms` } as React.CSSProperties}
+              className="reveal group relative flex flex-col justify-between rounded-lg border border-line bg-obsidian/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-copper/75 hover:bg-surface/80"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="grid size-9 place-items-center rounded-md border border-copper/40 bg-forest text-copper transition-colors group-hover:bg-copper group-hover:text-obsidian">
+                    {c.icon}
+                  </span>
+                  <span className="meta !text-copper">{c.n}</span>
+                </div>
+                <h3 className="mt-4 text-base font-bold leading-snug text-ivory">{c.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-ivory/70">{c.desc}</p>
+              </div>
+              <div className="mt-4 h-0.5 w-8 bg-copper/40 transition-all duration-300 group-hover:w-full group-hover:bg-copper" />
             </div>
           ))}
         </div>
@@ -140,20 +209,20 @@ export default function Home() {
         <Eyebrow>{t("why.title")}</Eyebrow>
         <div className="divide-y divide-line border-y border-line">
           {why.map(([h, d], i) => (
-            <div key={h} className="reveal grid items-baseline gap-4 py-8 md:grid-cols-12">
+            <div key={h} className="reveal grid items-baseline gap-3 py-6 md:grid-cols-12">
               <span className="meta md:col-span-1">0{i + 1}</span>
-              <h3 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight md:col-span-6">{h}</h3>
-              <p className="max-w-md text-ivory/75 md:col-span-5">{d}</p>
+              <h3 className="font-display text-xl leading-tight md:col-span-6 md:text-2xl">{h}</h3>
+              <p className="max-w-md text-sm text-ivory/75 md:col-span-5 md:text-base">{d}</p>
             </div>
           ))}
         </div>
       </Section>
 
       <Section tone="forest">
-        <div className="grid items-center gap-12 md:grid-cols-12">
+        <div className="grid items-center gap-10 md:grid-cols-12">
           <div className="reveal md:col-span-4">
-            <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-tight">{t("global.title")}</h2>
-            <p className="meta mt-6 normal-case tracking-normal">{t("global.note")}</p>
+            <h2 className="text-[clamp(1.5rem,3vw,2.35rem)] font-extrabold leading-tight">{t("global.title")}</h2>
+            <p className="meta mt-4 normal-case tracking-normal">{t("global.note")}</p>
           </div>
           <div className="md:col-span-8">
             <svg viewBox="0 0 800 380" className="w-full rounded-lg border border-line bg-obsidian" role="img" aria-label="Conceptual map of supply routes connecting to Ethiopia">

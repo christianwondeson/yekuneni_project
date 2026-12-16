@@ -157,9 +157,9 @@ export default defineAction({
       matchesAny(rawTokens, ["certificate", "certification", "quality", "compliance", "inspection", "license", "grade", "moisture"])
     ) {
       out.push({
-        text: "Grade, screen size, moisture, purity, and lot documentation are confirmed per enquiry. Published compliance details are maintained on the Quality & Documentation page.",
-        source: "Quality & Documentation page",
-        href: "/quality",
+        text: "Grade, screen size, moisture, purity, and export documentation (phytosanitary, origin, packing list, commercial invoice) are confirmed per enquiry.",
+        source: "Export Process",
+        href: "/process",
       });
     }
 

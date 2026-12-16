@@ -282,18 +282,18 @@
   background: hsl(var(--muted-foreground) / 0.34);
 }
 
-/* ---- Import-company brand: dark industrial luxury ---- */
+/* ---- Yekuneni brand: deep botanical logo-green dark mode ---- */
 :root,
 .dark {
-  --obsidian: 160 22% 6%;
-  --forest: 155 32% 11%;
-  --surface: 148 22% 14%;
-  --ivory: 44 31% 93%;
-  --sage: 125 7% 67%;
-  --copper: 29 47% 54%;
-  --line: 145 14% 23%;
-  --scrim: 160 22% 6%;
-  --on-scrim: 44 31% 93%;
+  --obsidian: 136 48% 12%;
+  --forest: 135 45% 17%;
+  --surface: 134 40% 21%;
+  --ivory: 44 33% 94%;
+  --sage: 132 22% 76%;
+  --copper: 35 58% 58%;
+  --line: 134 28% 30%;
+  --scrim: 136 48% 10%;
+  --on-scrim: 44 33% 94%;
 
   --background: var(--obsidian);
   --foreground: var(--ivory);
@@ -302,7 +302,7 @@
   --popover: var(--surface);
   --popover-foreground: var(--ivory);
   --primary: var(--copper);
-  --primary-foreground: 160 22% 6%;
+  --primary-foreground: 136 48% 10%;
   --secondary: var(--forest);
   --secondary-foreground: var(--ivory);
   --muted: var(--forest);
@@ -432,10 +432,15 @@ body {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
 
 .hero-in { animation: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
 .mask-hero { animation: mask-in 1100ms cubic-bezier(0.65, 0, 0.35, 1) both; }
 .pop-in { animation: pop-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.reveal-in { animation: rise 680ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--stagger, 0ms); }
 
 @supports (animation-timeline: view()) {
   .reveal {
@@ -461,14 +466,23 @@ body {
   }
 }
 
-.pcard .pimg { transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
-.pcard:hover .pimg, .pcard:focus-visible .pimg { transform: scale(1.032); }
-.pcard .ptitle { transition: transform 240ms ease-out; }
-.pcard:hover .ptitle, .pcard:focus-visible .ptitle { transform: translateX(3px); }
-.pcard .parrow { transition: transform 240ms ease-out, background-color 240ms; }
+.pcard .pimg { transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pcard:hover .pimg, .pcard:focus-visible .pimg { transform: scale(1.04); }
+.pcard .ptitle { transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pcard:hover .ptitle, .pcard:focus-visible .ptitle { transform: translateX(4px); }
+.pcard .parrow { transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms; }
 .pcard:hover .parrow, .pcard:focus-visible .parrow { transform: translate(3px, -3px); background: hsl(var(--copper)); color: hsl(var(--obsidian)); }
-.pcard { transition: border-color 240ms; }
-.pcard:hover { border-color: hsl(var(--copper) / 0.7); }
+.pcard {
+  transition: border-color 260ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease;
+}
+.pcard:hover, .pcard:focus-visible {
+  border-color: hsl(var(--copper) / 0.78);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px hsl(var(--scrim) / 0.75);
+}
+.pcard:active {
+  transform: translateY(-1px) scale(0.99);
+}
 
 .scene { perspective: 1400px; }
 .scene-drift { transform-style: preserve-3d; animation: drift 18s ease-in-out infinite; }

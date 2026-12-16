@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { useT } from "@/lib/i18n";
+import { YekuneniMark } from "./Wordmark";
 
 type Msg = { role: "user" | "bot"; text: string; source?: string; href?: string };
 
@@ -83,8 +84,8 @@ export function ChatWidget() {
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="group relative flex h-11 items-center gap-2.5 overflow-hidden rounded-xl bg-surface pl-2.5 pr-4 shadow-2xl sm:h-12">
         <span className="absolute -inset-[60%] animate-[sweep_6s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_70%,hsl(var(--copper))_100%)]" aria-hidden />
         <span className="absolute inset-px rounded-[11px] bg-surface" aria-hidden />
-        <span className="relative grid size-7 place-items-center overflow-hidden rounded-md bg-[#f4efe4] ring-1 ring-copper/40 sm:size-8 [.site-light_&]:bg-white [.site-light_&]:ring-copper/55">
-          <img src="/images/yekuneni-logo.jpg" alt="" className="h-full w-full scale-[1.28] object-contain mix-blend-multiply" />
+        <span className="relative grid size-7 place-items-center sm:size-8">
+          <YekuneniMark className="size-7 sm:size-8" />
         </span>
         <span className="relative text-xs font-bold sm:text-sm">{t("chat.open")}</span>
       </button>

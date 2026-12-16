@@ -24,7 +24,6 @@ export function Footer() {
           <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/products">{t("nav.categories")}</Link>
           <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/about">{t("nav.about")}</Link>
           <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/process">{t("nav.process")}</Link>
-          <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/quality">{t("nav.quality")}</Link>
           <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/faq">{t("nav.faq")}</Link>
           <Link className="block py-1 text-xs text-ivory/85 transition-colors hover:text-copper md:text-sm" to="/contact">{t("nav.contact")}</Link>
         </div>

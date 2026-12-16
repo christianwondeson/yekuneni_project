@@ -393,7 +393,6 @@ export default createAuthPlugin({
     "/privacy",
     "/process",
     "/products",
-    "/quality",
     "/terms",
   ],
   publicPaths: [

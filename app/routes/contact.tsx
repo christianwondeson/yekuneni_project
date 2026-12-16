@@ -2,7 +2,7 @@ import { useActionMutation, useActionQuery } from "@agent-native/core/client/hoo
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { Eyebrow, PageHero } from "@/components/site/ui";
+import { Eyebrow, LogoWatermark, PageHero } from "@/components/site/ui";
 import { useT } from "@/lib/i18n";
 import { CONTACT } from "@/lib/site";
 
@@ -128,8 +128,9 @@ export default function Contact() {
   return (
     <>
       <PageHero eyebrow={t("contact.eyebrow")} title={t("contact.title")} sub={t("contact.sub")} seed={2} image="/images/categories/ethiopian-coffee.jpg" crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.contact") }]} />
-      <section className="bg-obsidian py-10 md:py-16">
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="relative overflow-hidden bg-obsidian py-10 md:py-16">
+        <LogoWatermark className="absolute -right-20 bottom-6 size-80 md:size-[420px]" />
+        <div className="wrap relative grid gap-10 lg:grid-cols-12 lg:gap-12">
           <aside className="lg:col-span-4">
             <Eyebrow>{t("nav.contact")}</Eyebrow>
             <dl className="divide-y divide-line border-y border-line">
@@ -224,7 +225,7 @@ export default function Contact() {
                 </div>
                 {create.isError ? <p role="alert" className="text-sm text-destructive md:col-span-2">{t("form.error")}</p> : null}
                 <div className="md:col-span-2">
-                  <button type="submit" disabled={create.isPending} className="inline-flex min-h-10 items-center gap-2.5 rounded-md bg-copper px-6 py-2.5 text-sm font-bold text-obsidian transition-all hover:bg-ivory disabled:opacity-60">
+                  <button type="submit" disabled={create.isPending} className="inline-flex min-h-9 items-center gap-2 rounded-md bg-copper px-5 py-2 text-xs font-bold text-obsidian transition-all hover:bg-ivory disabled:opacity-60 sm:min-h-10 sm:px-6 sm:py-2.5 sm:text-sm">
                     {create.isPending ? t("form.sending") : t("form.submit")} <span aria-hidden>→</span>
                   </button>
                 </div>
