@@ -26,7 +26,7 @@ export function Photo({
   if (src) {
     return (
       <div className={cn("relative overflow-hidden bg-forest", className)}>
-        <img src={src} alt={alt} loading="eager" className={cn("pimg h-full w-full object-cover", imgClassName)} />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className={cn("pimg h-full w-full object-cover", imgClassName)} />
       </div>
     );
   }

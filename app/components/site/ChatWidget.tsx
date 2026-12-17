@@ -22,9 +22,13 @@ export function ChatWidget() {
   const send = (text: string) => {
     const message = text.trim().slice(0, 500);
     if (!message || ask.isPending) return;
+    const history = msgs.slice(-6).map((m) => ({
+      role: m.role === "bot" ? ("assistant" as const) : ("user" as const),
+      text: m.text,
+    }));
     setMsgs((m) => [...m, { role: "user", text: message }]);
     setInput("");
-    ask.mutate({ message, lang } as any, {
+    ask.mutate({ message, lang, history } as any, {
       onSuccess: (r: any) => setMsgs((m) => [...m, { role: "bot", text: r.text, source: r.source, href: r.href }]),
       onError: () => setMsgs((m) => [...m, { role: "bot", text: t("form.error") }]),
     });
@@ -39,7 +43,7 @@ export function ChatWidget() {
           <header className="flex items-center justify-between border-b border-line bg-forest px-3.5 py-2.5">
             <div>
               <p className="text-xs font-bold sm:text-sm">{t("chat.title")}</p>
-              <p className="meta mt-0.5 !text-[10px]">Verified site content only</p>
+              <p className="meta mt-0.5 !text-[10px]">Yekuneni Trade Assistant</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid size-8 place-items-center rounded text-sage hover:text-ivory">✕</button>
           </header>
@@ -81,13 +85,26 @@ export function ChatWidget() {
           <p className="meta border-t border-line px-3.5 py-1.5 !text-[10px] normal-case tracking-normal">Don't share passwords or payment details. Use the enquiry form for business requests.</p>
         </section>
       ) : null}
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="group relative flex h-11 items-center gap-2.5 overflow-hidden rounded-xl bg-surface pl-2.5 pr-4 shadow-2xl sm:h-12">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className={`group relative flex h-11 items-center gap-2.5 overflow-hidden rounded-xl bg-surface pl-2.5 pr-4 shadow-2xl transition-all duration-200 hover:-translate-y-0.5 active:scale-95 sm:h-12 ${
+          open ? "" : "animate-[floatSlow_4.5s_ease-in-out_infinite]"
+        }`}
+      >
         <span className="absolute -inset-[60%] animate-[sweep_6s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_70%,hsl(var(--copper))_100%)]" aria-hidden />
         <span className="absolute inset-px rounded-[11px] bg-surface" aria-hidden />
-        <span className="relative grid size-7 place-items-center sm:size-8">
+        <span className="relative grid size-7 place-items-center transition-transform duration-200 group-hover:scale-110 sm:size-8">
           <YekuneniMark className="size-7 sm:size-8" />
         </span>
         <span className="relative text-xs font-bold sm:text-sm">{t("chat.open")}</span>
+        {!open ? (
+          <span className="relative flex size-2" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-copper opacity-75" />
+            <span className="relative inline-flex size-2 rounded-full bg-copper" />
+          </span>
+        ) : null}
       </button>
     </div>
   );

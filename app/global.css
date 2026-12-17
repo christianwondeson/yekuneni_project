@@ -319,13 +319,13 @@
 }
 
 .site-light {
-  --obsidian: 42 35% 96%;
-  --forest: 42 24% 90%;
-  --surface: 45 40% 99%;
-  --ivory: 160 24% 9%;
-  --sage: 150 10% 32%;
-  --copper: 27 62% 36%;
-  --line: 40 16% 80%;
+  --obsidian: 135 38% 97%;
+  --forest: 136 30% 92%;
+  --surface: 0 0% 100%;
+  --ivory: 138 42% 12%;
+  --sage: 135 18% 36%;
+  --copper: 133 77% 29%;
+  --line: 135 22% 82%;
 
   --background: var(--obsidian);
   --foreground: var(--ivory);
@@ -334,7 +334,7 @@
   --popover: var(--surface);
   --popover-foreground: var(--ivory);
   --primary: var(--copper);
-  --primary-foreground: 45 40% 99%;
+  --primary-foreground: 0 0% 100%;
   --secondary: var(--forest);
   --secondary-foreground: var(--ivory);
   --muted: var(--forest);
@@ -342,7 +342,7 @@
   --accent: var(--surface);
   --accent-foreground: var(--ivory);
   --destructive: 0 62% 42%;
-  --destructive-foreground: 45 40% 99%;
+  --destructive-foreground: 0 0% 100%;
   --border: var(--line);
   --input: var(--line);
   --ring: var(--copper);

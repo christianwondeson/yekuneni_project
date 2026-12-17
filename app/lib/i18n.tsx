@@ -74,7 +74,7 @@ const en: Dict = {
   "faq.eyebrow": "FAQ", "faq.title": "Questions About Our Export Services?",
   "faq.sub": "Find useful information about products, requirements and business enquiries.",
   "chat.title": "Ask about our products", "chat.placeholder": "Ask about products, quotes or the process", "chat.send": "Send",
-  "chat.welcome": "I answer only from verified information on this site. I can't quote prices or promise delivery. For anything else, our team replies to your enquiry directly.",
+  "chat.welcome": "Hello! I'm Yekuneni's Trade Assistant. Ask me about our Ethiopian spices, green coffee, beans & pulses, export logistics, or Ethiopian trade.",
   "chat.source": "Source", "chat.open": "Ask",
   "view.drag": "Drag to rotate", "view.front": "Front", "view.side": "Side", "view.detail": "Detail", "view.pack": "Packaging",
   "view.note": "Illustrative 3D model, not to scale. Seed size and colour vary by lot.",

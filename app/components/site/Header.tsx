@@ -48,12 +48,12 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || open ? "border-b border-line bg-obsidian/95 py-2.5 backdrop-blur" : "bg-gradient-to-b from-obsidian/80 to-transparent py-3.5"
+        scrolled || open ? "border-b border-line bg-obsidian/95 py-1.5 backdrop-blur" : "bg-gradient-to-b from-obsidian/80 to-transparent py-2"
       }`}
     >
-      <div className="wrap flex items-center justify-between gap-4">
-        <Link to="/" aria-label="Home"><Wordmark /></Link>
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+      <div className="wrap flex items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" aria-label="Home" className="min-w-0 shrink"><Wordmark /></Link>
+        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-5 xl:gap-6 lg:flex">
           {NAV.map((n) =>
             "dropdown" in n ? (
               <div key={n.key} className="group relative">
@@ -73,7 +73,7 @@ export function Header() {
             ),
           )}
         </nav>
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <ThemeToggle theme={theme} onToggle={toggleTheme} className="hidden md:grid" />
           <Link to="/contact" className="inline-flex min-h-8 items-center rounded-md bg-copper px-3 text-xs font-bold text-obsidian transition-all duration-200 hover:bg-ivory sm:min-h-9 sm:px-4 sm:text-[13px]">
             {t("nav.contact")}

@@ -25,17 +25,20 @@ export function Wordmark({
   size?: "header" | "footer";
 }) {
   const isFooter = size === "footer";
-  const heightCls = isFooter ? "h-14 sm:h-16 md:h-20 w-auto" : "h-8 sm:h-10 md:h-11 w-auto";
+  const heightCls = isFooter
+    ? "h-16 sm:h-20 md:h-24 w-auto"
+    : "h-12 sm:h-14 md:h-16 w-auto";
+
   return (
     <span className={`inline-flex items-center ${className}`} aria-label={COMPANY}>
       <img
         src="/images/yekuneni-logo-darkmode.png"
-        alt="Yekuneni import and export P.L.C"
+        alt="Yekuneni Import and Export P.L.C"
         className={`${heightCls} object-contain [.site-light_&]:hidden`}
       />
       <img
         src="/images/yekuneni-logo-transparent.png"
-        alt="Yekuneni import and export P.L.C"
+        alt="Yekuneni Import and Export P.L.C"
         className={`hidden ${heightCls} object-contain [.site-light_&]:block`}
       />
     </span>
