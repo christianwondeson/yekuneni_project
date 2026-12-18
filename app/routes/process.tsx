@@ -4,7 +4,7 @@ import { Photo } from "@/components/site/Photo";
 import { CtaBand, Faq, PageHero, Section } from "@/components/site/ui";
 import { useT } from "@/lib/i18n";
 
-export function meta() { return [{ title: "Import Process — Yekuneni" }]; }
+export function meta() { return [{ title: "Export Process — Yekuneni" }]; }
 
 const STAGE_IMAGES = [
   "/images/categories/spices.jpg",
@@ -15,18 +15,10 @@ const STAGE_IMAGES = [
   "/images/stock/cargo-containers.jpg",
 ];
 
-const STAGES = [
-  ["Business Enquiry", "The customer communicates the product or business requirement."],
-  ["Requirement Review", "The product, specifications, quantity and intended requirements are discussed."],
-  ["Product and Supplier Coordination", "Relevant sourcing and supplier information is reviewed, where applicable."],
-  ["Commercial Review", "The business requirements and relevant commercial details are discussed."],
-  ["Documentation and Coordination", "Applicable documentation and operational responsibilities are clarified."],
-  ["Delivery Coordination", "The next steps for shipping and delivery are communicated where these services are within the company's responsibilities."],
-];
 export const PROCESS_FAQ = [
-  { q: "How do I start an enquiry?", a: "Use the Request a Quote form and describe the product and your requirement. Answers are editable until company policies are confirmed." },
-  { q: "What information should I provide?", a: "Product name or description, estimated quantity, required specifications and your delivery expectations." },
-  { q: "Are these stages fixed?", a: "No. They are proposed stages and will be updated to reflect the services the company confirms." },
+  { q: "How do I start an enquiry?", a: "Use the Request a Quote form on our Contact page to describe the product, volume, and specifications. Our team will reply directly." },
+  { q: "What information should I provide?", a: "Product name or category, estimated quantity, required grade or specifications, and your destination or preferred Incoterm." },
+  { q: "Are these stages tailored to each shipment?", a: "Yes. These six stages outline our standard workflow and are coordinated around your specific lot, Incoterms, and documentation requirements." },
 ];
 
 function ProcessSteps() {

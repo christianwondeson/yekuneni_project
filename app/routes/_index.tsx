@@ -9,24 +9,10 @@ import { useT } from "@/lib/i18n";
 
 export function meta() {
   return [
-    { title: "Yekuneni — Ethiopian import company" },
-    { name: "description", content: "Connecting global supply to local demand. Discover imported products and request a quote." },
+    { title: "Yekuneni Import and Export PLC — Ethiopian Agricultural Exports" },
+    { name: "description", content: "Authentic Ethiopian spices, washed and natural green coffee beans, and beans & pulses sourced and exported from the source." },
   ];
 }
-
-const CAPS = [
-  ["01", "Product identification"],
-  ["02", "Supplier communication"],
-  ["03", "Requirement coordination"],
-  ["04", "Documentation coordination"],
-  ["05", "Delivery & logistics coordination"],
-];
-const WHY = [
-  ["Product-focused approach", "Every conversation starts with the product and the requirement behind it."],
-  ["Transparent communication", "Clear, written answers on what can and cannot be confirmed."],
-  ["International supply connections", "Access to sourcing channels, described only once verified."],
-  ["Professional business relationships", "Built for repeat business, not one-off transactions."],
-];
 
 export default function Home() {
   const { t, trCat } = useT();

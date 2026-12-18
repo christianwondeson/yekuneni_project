@@ -17,7 +17,7 @@ const SECTIONS = [
   },
   {
     title: "3. Local Browser Storage",
-    body: "This website stores your selected display language (EN / AM / OM / TI) and color theme preference (dark or light mode) locally in your browser. No third-party advertising trackers are used.",
+    body: "This website stores your color theme preference (dark or light mode) locally in your browser. No third-party advertising trackers are used.",
   },
   {
     title: "4. Data Retention & Security",
